@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REA · Los documentos de la planificación</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1a1a1a;--card:#262626;--fila:#232323;--txt:#efefef;--mut:#a0a0a0;--acc:#e8a33d;
+      --azul:#7fa8c4;--verde:#8fbf96;--rojo:#c98878;--linea:#3d3d3d;--pie:#7a7a7a;--pieb:#9a9a9a;--esc:1}
+/* Tema claro: solo para el PDF que se imprime en papel */
+body.claro{--bg:#ffffff;--card:#f1eee8;--fila:#f4f1ec;--txt:#1b1b1b;--mut:#5c5c5c;--acc:#a8620f;
+      --azul:#2f5d7c;--verde:#3f7a4c;--rojo:#9a4a38;--linea:#d9d4ca;--pie:#6b6b6b;--pieb:#444}
+html,body{height:100%}
+body{background:#141414;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;
+     overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px 16px 116px}
+body.simple #stage{padding:16px 16px 62px}
+/* El texto se mide respecto al tamaño de la diapositiva (unidades cq), así que
+   se ve igual en cualquier pantalla, a pantalla completa y en el PDF. */
+#deck{position:relative;width:min(1500px,100%,calc((100vh - 132px) * 16 / 9));aspect-ratio:16/9;background:var(--bg);
+      border-radius:10px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.5);container-type:size}
+body.simple #deck{width:min(1500px,100%,calc((100vh - 78px) * 16 / 9))}
+body.pres #stage{padding:0}
+body.pres #deck{width:100vw;height:100vh;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.slide{position:absolute;inset:0;padding:3.6% 4.4%;display:none;flex-direction:column;
+       --u:calc(min(1.75cqw,3.11cqh) * var(--esc));font-size:var(--u);line-height:1.32;background:var(--bg)}
+.slide.on{display:flex}
+.negra{background:#000}
+.negra .logo{display:none}
+body.claro .negra{background:var(--bg)}
+
+.eyebrow{font-size:.62em;font-weight:700;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;padding-right:9%}
+h1{font-size:1.5em;font-weight:700;margin-top:.26em;line-height:1.14;padding-right:6%}
+h1 .ac,.ac{color:var(--acc)}
+h1 .yr{font-size:.5em;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;margin-top:.75em}
+.body.top{justify-content:flex-start}
+.body.centro{align-items:center;text-align:center}
+.big{font-size:1.8em;line-height:1.22;font-weight:700}
+.big .ac{color:var(--acc)}
+.sub{font-size:.86em;color:var(--mut);margin-top:.7em;max-width:48em;line-height:1.45}
+.centro .sub{text-align:center}
+.lead{font-size:.92em;line-height:1.4;margin-bottom:.7em}
+.lead b{color:var(--acc)}
+ul{list-style:none;margin-top:.15em}
+li{position:relative;padding-left:1.1em;margin-bottom:.55em;font-size:.84em;line-height:1.42}
+li:before{content:"▸";position:absolute;left:0;color:var(--acc);font-size:.8em;top:.1em}
+li b{color:var(--acc);font-weight:700}
+li .m{color:var(--mut)}
+
+.cols{display:grid;gap:.85em;min-height:0}
+.c2{grid-template-columns:1fr 1fr} .c3{grid-template-columns:repeat(3,1fr)} .c4{grid-template-columns:repeat(4,1fr)}
+.c21{grid-template-columns:1.25fr 1fr} .c12{grid-template-columns:1fr 1.25fr}
+.card{background:var(--card);border-radius:.42em;padding:.9em 1.05em;display:flex;flex-direction:column;min-width:0}
+.card h2{font-size:.6em;font-weight:700;letter-spacing:.13em;color:var(--acc);text-transform:uppercase;margin-bottom:.55em}
+.card .k{font-size:.94em;font-weight:700;color:var(--acc);line-height:1.22;margin-bottom:.45em}
+.card .t{font-size:.76em;color:var(--txt);line-height:1.42}
+.card .t2{font-size:.72em;color:var(--mut);line-height:1.4;margin-top:.5em}
+.card .t b,.card .t2 b{color:var(--acc)}
+.card.am{border-left:.2em solid var(--acc)} .card.am .k{color:var(--acc)}
+.card.az{border-left:.2em solid var(--azul)} .card.az .k,.card.az h2{color:var(--azul)}
+.card.ro{border-left:.2em solid var(--rojo)} .card.ro .k,.card.ro h2{color:var(--rojo)}
+.card.ve{border-left:.2em solid var(--verde)} .card.ve .k,.card.ve h2{color:var(--verde)}
+
+.pasos{display:flex;flex-direction:column;gap:.42em;margin:.15em 0}
+.fila{display:flex;gap:.7em;align-items:baseline;background:var(--fila);border-radius:.3em;padding:.5em .75em}
+/* Solo la etiqueta de la izquierda va en versalitas; la negrita de dentro del texto es normal */
+.fila>b{flex:0 0 9.4em;font-size:.56em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+.fila.ro>b{color:var(--rojo)} .fila.az>b{color:var(--azul)} .fila.ve>b{color:var(--verde)}
+.fila>span{font-size:.76em;line-height:1.38;color:var(--txt)}
+.fila>span b{font-weight:700;color:var(--acc);font-size:inherit;letter-spacing:normal;text-transform:none}
+.pasos.anchas .fila>b{flex-basis:13em}
+.pasos.ck .fila>b:before{content:"☐  ";font-size:1.5em;vertical-align:-.1em;letter-spacing:0}
+
+.tabla{width:100%;border-collapse:collapse;font-size:.74em}
+.tabla th,.tabla td{border:1px solid var(--linea);padding:.55em .75em;text-align:left;vertical-align:top}
+.tabla th{background:var(--card);color:var(--acc);font-size:.86em;letter-spacing:.04em}
+.tabla td:first-child{font-weight:700;white-space:nowrap}
+
+/* el papel: guion maquetado y prosa de tratamiento, en claro porque simulan la página */
+.gui{font-family:"Courier New",Courier,ui-monospace,monospace;font-size:.62em;line-height:1.38;
+     background:#f5f2ea;color:#1b1b1b;border:1px solid #ded7c8;border-radius:.3em;
+     padding:.9em 1.2em;white-space:pre-wrap;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.gui .enc{color:#7a4a10;font-weight:700}
+.gui .per{color:#2d5570;font-weight:700}
+.gui .aco{color:#2c6b3f}
+.gui .tra{color:#8a3524;font-weight:700}
+.prosa{font-family:Georgia,"Times New Roman",serif;font-size:.7em;line-height:1.55;
+       background:#f5f2ea;color:#1b1b1b;border:1px solid #ded7c8;border-radius:.3em;
+       padding:.9em 1.2em;text-align:left;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.prosa .enc,.bloq .enc{display:block;font-family:"Courier New",Courier,monospace;font-weight:700;color:#7a4a10;
+       font-size:.92em;letter-spacing:.02em;margin-bottom:.25em}
+.prosa b{color:#1b1b1b}
+.bloques{display:flex;flex-direction:column;gap:.55em}
+.bloq{font-family:Georgia,"Times New Roman",serif;font-size:.76em;line-height:1.5;background:#f5f2ea;color:#1b1b1b;
+      border:1px solid #ded7c8;border-radius:.3em;padding:.6em .95em;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+body.claro .gui,body.claro .prosa,body.claro .bloq{box-shadow:none}
+
+/* tres documentos en columnas: el texto va más pequeño */
+.niv .card{padding:.75em .85em}
+.niv .prosa{font-size:.62em;padding:.75em .9em}
+.niv .gui{font-size:.56em;padding:.75em .9em}
+
+/* marcas de colores dentro de un bloque de tratamiento */
+.fila>b .etq{font-size:1.3em;letter-spacing:0}
+.mk{border-bottom:.16em solid;padding-bottom:.02em}
+.mk.m1{border-color:#c47a12} .mk.m2{border-color:#3f78a0} .mk.m3{border-color:#8a8a8a} .mk.m4{border-color:#3f8a52}
+.etq{display:inline-block;min-width:1.6em;text-align:center;border-radius:.3em;font-weight:700;padding:.02em .3em;margin-right:.45em;color:#141414}
+.etq.m1{background:var(--acc)} .etq.m2{background:var(--azul)} .etq.m3{background:#bdbdbd} .etq.m4{background:var(--verde)}
+
+/* sí o no */
+.quiz{display:flex;flex-direction:column;gap:.6em}
+.qf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1em;align-items:center;background:var(--fila);border-radius:.4em;padding:.75em 1em}
+.qf .fr{font-family:Georgia,"Times New Roman",serif;font-size:.84em;line-height:1.4}
+.qf .ve{font-size:.76em;line-height:1.42}
+.qf .ve b{color:var(--acc)}
+
+/* preguntas con respuesta oculta */
+.qs{display:flex;flex-direction:column;gap:.55em}
+.qs .q{background:var(--card);border-radius:.4em;padding:.6em .9em}
+.qs .q>b{display:block;font-size:.58em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:.2em}
+.qs .q>span{display:block;font-size:.78em;line-height:1.4}
+
+/* números grandes */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;margin:.2em 0 .8em}
+.nums>div{background:var(--card);border-radius:.4em;padding:.75em .95em}
+.nums>div>b{display:block;font-size:2.3em;line-height:1;color:var(--acc);margin-bottom:.12em}
+.nums>div>span{font-size:.76em;line-height:1.35}
+
+/* recorrido en pasos horizontales */
+.flujo{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}
+.flujo .pa{background:var(--card);border-radius:.4em;padding:.8em .9em;border-top:.2em solid var(--acc)}
+.flujo .pa:nth-child(2){border-top-color:var(--azul)} .flujo .pa:nth-child(3){border-top-color:var(--verde)} .flujo .pa:nth-child(4){border-top-color:var(--rojo)}
+.flujo .n{font-size:.56em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.flujo .k{font-size:.9em;font-weight:700;color:var(--acc);margin:.25em 0 .35em;line-height:1.2}
+.flujo .t{font-size:.72em;line-height:1.4}
+
+/* ficha de una película */
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:.35em .9em;font-size:.76em;line-height:1.35}
+.ficha dt{color:var(--mut);font-weight:700;font-size:.78em;letter-spacing:.09em;text-transform:uppercase;padding-top:.18em}
+.ficha dd{color:var(--txt)}
+.consigna{margin-top:.8em;background:var(--fila);border-left:.22em solid var(--acc);border-radius:0 .35em .35em 0;padding:.6em .9em;font-size:.84em;line-height:1.4}
+.consigna b{color:var(--acc)}
+
+.pie{font-size:.6em;color:var(--pie);margin-top:.8em;line-height:1.5}
+.pie b{color:var(--pieb);font-weight:700}
+.reloj{position:absolute;right:4.4%;bottom:3%;font-size:.54em;color:#5e5e5e;letter-spacing:.06em}
+body.pres .reloj,body.simple .reloj{display:none}
+.logo{position:absolute;top:3%;right:4.4%;height:2em;width:auto;pointer-events:none;z-index:3}
+
+.oc{cursor:pointer;transition:filter .22s,opacity .22s}
+.oc:not(.rev){filter:blur(6px);opacity:.4}
+body.pres .oc:not(.rev){filter:blur(8px)}
+.oc:not(.rev):hover{opacity:.62}
+body.edit-on .oc,body.mover .oc{filter:none!important;opacity:1!important}
+
+/* cuadro de texto añadido a mano */
+.libre{position:absolute;left:36%;top:44%;min-width:5em;max-width:70%;font-size:.86em;line-height:1.35;z-index:4;padding:.15em .35em;color:var(--txt)}
+
+/* bloques vacíos u ocultos: desaparecen al proyectar, se ven al editar */
+body:not(.edit-on):not(.mover) [data-k].vacio{display:none!important}
+body:not(.edit-on):not(.mover) .bloqoc{display:none!important}
+body.edit-on [data-k].vacio{min-width:3em;min-height:1em;opacity:.45}
+.bloqoc{opacity:.35}
+.confondo{padding:.08em .3em;border-radius:.25em}
+
+/* modos de edición */
+body.edit-on [data-k]{outline:1px dashed rgba(232,163,61,.42);outline-offset:2px;cursor:text}
+body.edit-on [data-k].activo{outline:2px solid var(--acc);background-color:rgba(232,163,61,.07)}
+body.mover [data-k]{outline:1px dashed #5a5a5a;outline-offset:3px;cursor:move}
+body.mover [data-k]:hover{outline-color:var(--acc)}
+body.mover [data-k].selmov{outline:2px solid var(--acc);background-color:rgba(232,163,61,.10)}
+body.mover .slide{user-select:none}
+
+/* ---- barra inferior ---- */
+#barra{position:fixed;left:0;right:0;bottom:0;background:#101010;border-top:1px solid #2a2a2a;
+       padding:8px 14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;row-gap:6px;z-index:20}
+body.pres #barra{display:none}
+body.simple #barra .extra{display:none!important}
+#barra .grupo{display:flex;gap:6px;align-items:center;padding-left:8px;border-left:1px solid #262626}
+#barra button{background:#232323;border:1px solid #333;color:#efefef;border-radius:7px;padding:6px 10px;
+       font:inherit;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+#barra button:hover{border-color:var(--acc);color:var(--acc)}
+#barra button.on{background:var(--acc);border-color:var(--acc);color:#1c1c1c}
+#cont{font-size:12.5px;color:#a0a0a0;font-variant-numeric:tabular-nums;min-width:62px;text-align:center;font-family:"Segoe UI",Arial,sans-serif}
+#tamd{font-size:12px;color:#a0a0a0;min-width:46px;text-align:center;cursor:pointer;font-family:"Segoe UI",Arial,sans-serif}
+#tamd:hover{color:var(--acc)}
+#idn{font-size:11px;color:#5e5e5e;font-family:ui-monospace,Consolas,monospace}
+#chip{display:none;background:#3a2a16;border:1px solid #6a4a1c;color:#e8a33d;border-radius:7px;padding:5px 10px;
+      font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:"Segoe UI",Arial,sans-serif}
+#url{background:#1b1b1b;border:1px solid #333;color:#efefef;border-radius:7px;padding:6px 9px;font-size:12px;width:150px}
+.sp{flex:1}
+#brev{display:none} body.tienerev #brev{display:inline-block}
+#msg{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#2f4a38;color:#fff;padding:8px 16px;
+     border-radius:18px;font-size:13px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;font-family:"Segoe UI",Arial,sans-serif}
+#msg.on{opacity:1}
+#err{position:fixed;left:0;right:0;top:0;background:#7a1f14;color:#ffe9e5;padding:8px 14px;font-size:12.5px;z-index:90;
+     display:none;font-family:ui-monospace,Consolas,monospace}
+#err.on{display:block}
+
+/* ---- panel de formato ---- */
+#fmt{position:fixed;top:12px;right:12px;z-index:55;width:300px;background:#171717;border:1px solid #3b3b3b;border-radius:11px;
+     box-shadow:0 12px 38px rgba(0,0,0,.5);color:#ddd;font:12px "Segoe UI",Roboto,Arial,sans-serif;display:none}
+body.edit-on #fmt,body.mover #fmt{display:block}
+body.pres #fmt{display:none!important}
+#fmtCab{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #2e2e2e;cursor:grab;user-select:none}
+#fmtCab b{color:var(--acc);font-size:12.5px}
+#fmtObj{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#888;font-family:ui-monospace,Consolas,monospace;font-size:10.5px}
+#fmt.plegado #fmtCuerpo{display:none}
+#fmtCuerpo{padding:6px 10px 10px}
+#fmt .fr{display:grid;grid-template-columns:78px minmax(0,1fr);gap:6px;align-items:center;margin:6px 0}
+#fmt label{color:#8e8e8e;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#fmt .fx{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#fmt select{width:100%;background:#202020;border:1px solid #3a3a3a;color:#ddd;border-radius:6px;padding:5px 6px;font:inherit}
+#fmt input[type=color]{width:26px;height:22px;border:1px solid #3a3a3a;border-radius:5px;background:#202020;padding:1px;cursor:pointer}
+#fmt button{background:#222;border:1px solid #393939;color:#ccc;border-radius:6px;padding:4px 8px;cursor:pointer;font:inherit;font-weight:600}
+#fmt button:hover{border-color:var(--acc);color:var(--acc)}
+#fmt button.on{border-color:var(--acc);color:var(--acc);background:#2b2419}
+#fmtTam,#fmtLh{min-width:48px;text-align:center;cursor:pointer;color:#ddd}
+#fmt .fsw,#fmt .fbg{width:17px;height:17px;border-radius:4px;border:1px solid #555;cursor:pointer;display:inline-block}
+#fmt .fsw:hover,#fmt .fbg:hover{border-color:#fff}
+#fmt .fa{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid #2e2e2e}
+#fmt .fa button{font-size:11px;font-weight:600}
+#fmt .fh{font-size:10.5px;color:#777;line-height:1.4;margin-top:8px}
+
+
+/* ===== UT2 · imágenes y ejemplos visuales ===== */
+.foto{height:100%;min-height:0;border-radius:.42em;overflow:hidden;background:var(--card);border:1px solid var(--linea);position:relative;display:flex;flex-direction:column}
+.foto img{width:100%;min-height:0;flex:1;object-fit:cover;display:block}
+.foto.vertical img{object-position:center 56%}
+.foto figcaption{flex:0 0 auto;padding:.42em .65em;font-size:.47em;line-height:1.3;color:var(--mut);background:#202020}
+body.claro .foto figcaption{background:#f1eee8}
+.fallotxt{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:1.2em;color:var(--mut);font-size:.68em;line-height:1.5}
+.fallotxt span{font-size:.85em}.foto.fallo .fallotxt{display:flex;flex-direction:column}
+.foto-cols{align-items:stretch}.foto-cols>div{min-height:0}
+.microvisual{background:var(--card);border:1px solid var(--linea);border-radius:.42em;min-height:12em;position:relative;overflow:hidden}
+.microvisual>span:last-child,.microvisual>b:last-child{position:absolute;left:7%;right:7%;bottom:7%;font-size:.62em;color:var(--mut);line-height:1.35}
+.punto-demo i{position:absolute;width:1.2em;height:1.2em;border-radius:50%;background:var(--acc);left:72%;top:25%}
+.peso-demo .grande{position:absolute;left:10%;top:20%;width:55%;height:55%;background:#555;border-radius:.25em}
+.peso-demo i{position:absolute;width:1.45em;height:1.45em;border-radius:50%;background:var(--acc);right:13%;top:39%}
+.juego-demo .tex{position:absolute;left:8%;top:14%;width:28%;height:34%;background:radial-gradient(#777 1px,transparent 1px);background-size:.45em .45em;border:1px solid #4a4a4a}
+.juego-demo .diag{position:absolute;left:12%;top:68%;width:66%;height:.18em;background:#eee;transform:rotate(-17deg);transform-origin:left center}
+.juego-demo i{position:absolute;width:1.35em;height:1.35em;border-radius:50%;background:var(--acc);right:12%;top:22%}
+strong{font-weight:700}
+.lab .botones.b7{grid-template-columns:repeat(7,1fr)}.lab-eje[data-cam=V] .vv-V,.lab-eje[data-cam=V] .tx-V{display:block}.lab-eje .vv video{width:100%;height:100%;object-fit:cover;display:block;background:#000}video::cue{font-size:1.15em;background:rgba(0,0,0,.72)}
+
+/* ===== 23 octubre: ángulo, movimiento y fuera de campo ===== */
+.ilusbox{background:#202020;border:1px solid var(--linea);border-radius:.42em;padding:.35em;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+.ilusbox .ilus{width:100%;height:100%;display:block}
+.h11{height:11.5em}.h12{height:12em}.h13{height:13em}.h15{height:15em}.h20{height:20em}.h22{height:22em}.h23{height:23em}
+.foto.h11,.foto.h12,.foto.h13,.foto.h15,.foto.h20,.foto.h22,.foto.h23{min-height:0}
+.foto.h11 img,.foto.h12 img,.foto.h13 img,.foto.h15 img,.foto.h20 img,.foto.h22 img,.foto.h23 img{object-fit:contain;background:#111}
+.hal{align-items:start}
+.pila{display:flex;flex-direction:column;gap:.6em;min-width:0}
+.g2{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+.tabla.peq{font-size:.64em}
+.tabla.peq th,.tabla.peq td{padding:.42em .6em}
+.tabla.peq td:first-child{white-space:normal;min-width:6.5em}
+.tabla td b{color:var(--acc)}
+.body.xl{font-size:1.1em}.body.xxl{font-size:1.22em}.body.x12{font-size:1.16em}.body.x13{font-size:1.32em}.body.x3{font-size:1.4em}.body.x4{font-size:1.55em}
+.body.s9{font-size:.94em}.body.x125{font-size:1.25em}.body.x15{font-size:1.48em}.body.s8{font-size:.88em}
+.qs .q>span.r{margin-top:.3em;color:var(--txt)}
+.consigna.oc{margin-top:.6em}
+body.claro .ilusbox{background:#f1eee8}
+.tabla.reto{font-size:.62em}
+.tabla.reto td:nth-child(2){width:30%}
+.tabla.reto td.hueco{width:22%;min-width:7em}
+.tabla.reto td:first-child{text-align:center}
+
+/* vídeos de dominio público, incrustados */
+.vid{position:relative;border-radius:.42em;overflow:hidden;background:#000;border:1px solid var(--linea);display:flex;flex-direction:column;min-height:0;margin:0}
+.vid video{width:100%;flex:1;min-height:0;display:block;background:#000;object-fit:contain}
+.vid:not(.h20):not(.h15):not(.h13):not(.h12) video{aspect-ratio:4/3;flex:none}
+.vid figcaption{flex:0 0 auto;padding:.42em .65em;font-size:.47em;line-height:1.3;color:var(--mut);background:#202020}
+.vid.fallo video{visibility:hidden}.vid.fallo .fallotxt{display:flex;flex-direction:column}
+body.claro .vid figcaption{background:#f1eee8}
+.vbtns{display:flex;gap:.4em;flex-wrap:wrap}
+.vb{font:inherit;font-size:.56em;font-weight:700;letter-spacing:.03em;background:var(--card);color:var(--txt);border:1px solid var(--linea);border-radius:.35em;padding:.38em .75em;cursor:pointer}
+.vb:hover{border-color:var(--acc);color:var(--acc)}
+body.claro .vbtns{display:none}
+
+/* laboratorios */
+.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.9em;align-items:start}
+.lab .visor{position:relative;aspect-ratio:16/9;border-radius:.4em;overflow:hidden;background:#0e1420;border:1px solid #444;box-shadow:0 .4em 1.4em rgba(0,0,0,.45);isolation:isolate}
+.lab .lado{display:flex;flex-direction:column;gap:.55em;min-width:0}
+.lab .botones{display:grid;grid-template-columns:repeat(3,1fr);gap:.35em}
+.lab .lb{font:inherit;font-size:.58em;font-weight:700;padding:.55em .3em;border-radius:.4em;border:1px solid #444;background:#232323;color:#ddd;cursor:pointer;line-height:1.15}
+.lab .lb:hover{border-color:var(--acc);color:var(--acc)}
+.lab .lb.on{background:var(--acc);border-color:var(--acc);color:#1b1b1b}
+.lab .tx{display:none;background:var(--card);border-radius:.4em;padding:.55em .8em;border-left:.2em solid var(--acc)}
+.lab .tt{display:block;font-size:.84em;color:var(--acc);margin-bottom:.15em}
+.lab .tf{font-size:.64em;line-height:1.36;margin-top:.35em}
+.lab .tf span{display:block;font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.lab .rec{position:absolute;left:.7em;top:.6em;z-index:5;font:700 .46em/1 "Segoe UI",Arial,sans-serif;color:#fff;letter-spacing:.14em;display:flex;align-items:center;gap:.45em;text-shadow:0 1px 3px #000}
+.lab .rec i{width:.85em;height:.85em;border-radius:50%;background:#e04a3a;animation:m23-rec 1.2s steps(1) infinite}
+@keyframes m23-rec{50%{opacity:.15}}
+body.claro .lab .lb{background:#fff;color:#333}
+
+/* laboratorio de ángulos */
+.lab-ang .escena{position:absolute;inset:0;transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+.lab-ang .vbg{position:absolute;inset:0;opacity:0;transition:opacity .7s}
+.lab-ang .vbg svg{width:100%;height:100%;display:block}
+.lab-ang .fig3d{position:absolute;inset:0;transform:perspective(36em) rotateX(0deg);transition:transform .9s cubic-bezier(.45,.05,.2,1),opacity .55s}
+.lab-ang .figsvg{position:absolute;left:50%;top:2.6%;height:150%;width:auto;transform:translateX(-50%);overflow:visible}
+.lab-ang[data-modo=normal] .b-normal,.lab-ang[data-modo=aberrante] .b-normal,.lab-ang[data-modo=picado] .b-suelo,
+.lab-ang[data-modo=contrapicado] .b-cielo,.lab-ang[data-modo=nadir] .b-cielo,.lab-ang[data-modo=cenital] .b-cenital{opacity:1}
+.lab-ang[data-modo=picado] .fig3d{transform:perspective(36em) rotateX(-30deg) translateY(4%)}
+.lab-ang[data-modo=contrapicado] .fig3d{transform:perspective(36em) rotateX(30deg) translateY(-2%)}
+.lab-ang[data-modo=nadir] .fig3d{transform:perspective(36em) rotateX(60deg) translateY(-10%)}
+.lab-ang[data-modo=cenital] .fig3d{transform:perspective(36em) rotateX(-75deg);opacity:0}
+.lab-ang[data-modo=aberrante] .escena{transform:rotate(-13deg) scale(1.32)}
+.lab-ang .hud{position:absolute;inset:0;pointer-events:none;z-index:4}
+.lab-ang .terc{position:absolute;inset:0;width:100%;height:100%}
+.lab-ang .terc line{stroke:#fff;stroke-opacity:.2;stroke-width:1;vector-effect:non-scaling-stroke}
+.lab-ang .es{position:absolute;width:1.3em;height:1.3em;border:0 solid rgba(255,255,255,.7)}
+.lab-ang .e1{left:.55em;bottom:.55em;border-left-width:2px;border-bottom-width:2px}
+.lab-ang .e2{right:.55em;bottom:.55em;border-right-width:2px;border-bottom-width:2px}
+.lab-ang .e3{left:.55em;top:1.7em;border-left-width:2px;border-top-width:2px}
+.lab-ang .e4{right:.55em;top:1.7em;border-right-width:2px;border-top-width:2px}
+.lab-ang .hm{display:none;position:absolute;right:.7em;top:.5em;font:700 .46em/1 "Segoe UI",Arial,sans-serif;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.5);padding:.4em .65em;border-radius:.3em}
+.lab-ang[data-modo=normal] .hm-normal,.lab-ang[data-modo=picado] .hm-picado,.lab-ang[data-modo=contrapicado] .hm-contrapicado,
+.lab-ang[data-modo=cenital] .hm-cenital,.lab-ang[data-modo=nadir] .hm-nadir,.lab-ang[data-modo=aberrante] .hm-aberrante{display:block}
+.lab-ang[data-modo=normal] .tx-normal,.lab-ang[data-modo=picado] .tx-picado,.lab-ang[data-modo=contrapicado] .tx-contrapicado,
+.lab-ang[data-modo=cenital] .tx-cenital,.lab-ang[data-modo=nadir] .tx-nadir,.lab-ang[data-modo=aberrante] .tx-aberrante{display:block}
+.lab-ang .esq{width:100%;height:auto;display:block;border-radius:.35em}
+.lab-ang .esq .cam{color:#6a6a6a;opacity:.35;transition:opacity .4s,color .4s}
+.lab-ang[data-modo=normal] .c-normal,.lab-ang[data-modo=picado] .c-picado,.lab-ang[data-modo=contrapicado] .c-contrapicado,
+.lab-ang[data-modo=cenital] .c-cenital,.lab-ang[data-modo=nadir] .c-nadir,.lab-ang[data-modo=aberrante] .c-aberrante{color:var(--acc);opacity:1}
+
+/* laboratorio de movimientos: capas a distintas distancias */
+.lab-mov .ly{position:absolute;left:-50%;top:-50%;width:200%;height:200%;transform-origin:50% 50%;will-change:transform}
+.lab-mov .ly svg{width:100%;height:100%;display:block}
+.lab-mov .ly0{--k:0;--sa:1.03;--sv:.88}
+.lab-mov .ly1{--k:.06;--sa:1.08;--sv:.56}
+.lab-mov .ly2{--k:.3;--sa:1.42;--sv:.74}
+.lab-mov .ly3{--k:.55;--sa:2;--sv:1}
+.lab-mov .ly4{--k:1.3;--sa:3.6;--sv:1.6;filter:blur(1.4px)}
+@keyframes m23-pan{from{transform:translateX(7%)}to{transform:translateX(-7%)}}
+@keyframes m23-trav{from{transform:translateX(calc(var(--k) * 11%))}to{transform:translateX(calc(var(--k) * -11%))}}
+@keyframes m23-grua{from{transform:translateY(calc(var(--k) * -6%))}to{transform:translateY(calc(var(--k) * 9%))}}
+@keyframes m23-zoom{from{transform:scale(1)}to{transform:scale(1.9)}}
+@keyframes m23-av{from{transform:scale(1)}to{transform:scale(var(--sa))}}
+@keyframes m23-vert{from{transform:scale(1)}to{transform:scale(var(--sv))}}
+@keyframes m23-mm-pan{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@keyframes m23-mm-trav{from{transform:translateY(-24px)}to{transform:translateY(24px)}}
+@keyframes m23-mm-zoom{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
+@keyframes m23-mm-av{from{transform:translateX(0)}to{transform:translateX(52px)}}
+@keyframes m23-mm-vz{from{transform:scaleY(.5)}to{transform:scaleY(1.05)}}
+@keyframes m23-mm-grua{from{transform:translateY(0)}to{transform:translateY(-30px)}}
+.lab-mov .ly,.lab-mov .mv,.lab-mov .cz{animation-duration:7s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+.lab-mov[data-mov=pan] .ly{animation-name:m23-pan}
+.lab-mov[data-mov=trav] .ly{animation-name:m23-trav}
+.lab-mov[data-mov=grua] .ly{animation-name:m23-grua}
+.lab-mov[data-mov=zoom] .ly{animation-name:m23-zoom}
+.lab-mov[data-mov=av] .ly{animation-name:m23-av}
+.lab-mov[data-mov=vert] .ly{animation-name:m23-vert}
+.lab-mov.pausa .ly,.lab-mov.pausa .mv,.lab-mov.pausa .cz{animation-play-state:paused}
+.lab-mov .mm{position:absolute;right:.55em;bottom:.55em;width:26%;height:auto;z-index:5}
+.lab-mov .mmg{display:none}
+.lab-mov[data-mov=pan] .g-pan,.lab-mov[data-mov=trav] .g-trav,.lab-mov[data-mov=zoom] .g-zoom,.lab-mov[data-mov=av] .g-av,
+.lab-mov[data-mov=vert] .g-vert,.lab-mov[data-mov=grua] .g-grua{display:inline}
+.lab-mov[data-mov=grua] .mm-top{display:none}
+.lab-mov[data-mov=pan] .g-pan .mv{animation-name:m23-mm-pan}
+.lab-mov[data-mov=trav] .g-trav .mv{animation-name:m23-mm-trav}
+.lab-mov[data-mov=zoom] .g-zoom .mv{animation-name:m23-mm-zoom}
+.lab-mov[data-mov=av] .g-av .mv{animation-name:m23-mm-av}
+.lab-mov[data-mov=vert] .g-vert .mv{animation-name:m23-mm-av}
+.lab-mov[data-mov=vert] .g-vert .cz{animation-name:m23-mm-vz}
+.lab-mov[data-mov=grua] .g-grua .mv{animation-name:m23-mm-grua}
+.lab-mov .lpausa{position:absolute;left:.55em;bottom:.55em;z-index:6;font:700 .5em/1 "Segoe UI",Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:.35em;padding:.45em .6em;cursor:pointer}
+.lab-mov.pausa .lpausa{background:var(--acc);color:#1b1b1b}
+.lab-mov[data-mov=pan] .tx-pan,.lab-mov[data-mov=trav] .tx-trav,.lab-mov[data-mov=grua] .tx-grua,.lab-mov[data-mov=zoom] .tx-zoom,
+.lab-mov[data-mov=av] .tx-av,.lab-mov[data-mov=vert] .tx-vert{display:block}
+.lab .nota{font-size:.6em;line-height:1.4;color:var(--mut)}
+
+/* mapa de movimientos */
+.mapa-mov{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55em .5em}
+.mv-c{background:var(--card);border-radius:.4em;padding:.4em .45em .5em;display:flex;flex-direction:column;min-width:0}
+.mv-c .ico{width:100%;height:auto;display:block;background:#1d1d1d;border-radius:.3em;margin-bottom:.35em}
+.mv-c b{font-size:.6em;color:var(--acc);line-height:1.2}
+.mv-c span{font-size:.52em;line-height:1.34;color:var(--txt);margin-top:.2em}
+body.claro .mv-c .ico{background:#2a2a2a}
+
+/* fotogramas de El acorazado Potemkin */
+.hoja{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45em .4em;align-content:start}
+.fr{margin:0;position:relative;background:#111;border-radius:.3em;overflow:hidden;border:1px solid var(--linea);min-width:0}
+.fr img{width:100%;aspect-ratio:608/480;object-fit:cover;display:block;background:#111}
+.fr figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.4em;padding:.2em .45em;background:#202020}
+.hoja .fr figcaption{font-size:.56em}
+.fr figcaption b{color:var(--acc);font-size:1.2em}
+.fr figcaption span{color:var(--mut)}
+.fr.fallo img{visibility:hidden}
+body.claro .fr figcaption{background:#f1eee8}
+.c-reto2{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-items:start}
+.ejs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55em}
+.ejs.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fr.ej figcaption{display:block;padding:.4em .55em .5em}
+.fr.ej figcaption b{display:block;font-size:.66em;margin-bottom:.15em}
+.fr.ej figcaption span{display:block;font-size:.56em;line-height:1.35;color:var(--txt)}
+.tabla.sol{font-size:.58em}
+.tabla.sol th,.tabla.sol td{padding:.36em .5em;vertical-align:middle}
+.tabla.sol td:first-child{text-align:center;color:var(--acc)}
+.tabla.sol td:last-child{width:46%}
+.tabla.desg{font-size:.6em}
+.tabla.desg td{vertical-align:middle}
+.pasos+.pie,.tabla+.pasos{margin-top:.7em}
+
+/* ajustes tras la primera prueba */
+.h9{height:9em}.foto.h9{min-height:0}.foto.h9 img{object-fit:contain;background:#111}
+.lab-ang{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+.lab-ang .tf{font-size:.6em}.lab-ang .tx{padding:.5em .8em}
+.lab-ang .izq{display:flex;flex-direction:column;gap:.55em;min-width:0}
+.lab-ang .tx{grid-template-columns:repeat(3,minmax(0,1fr));gap:.1em 1.1em}
+.lab-ang .tx .tt{grid-column:1/-1}
+.lab-ang[data-modo=normal] .tx-normal,.lab-ang[data-modo=picado] .tx-picado,.lab-ang[data-modo=contrapicado] .tx-contrapicado,
+.lab-ang[data-modo=cenital] .tx-cenital,.lab-ang[data-modo=nadir] .tx-nadir,.lab-ang[data-modo=aberrante] .tx-aberrante{display:grid}
+.lab-ang .b-normal svg{filter:blur(4px);transform:scale(1.05)}
+.lab-ang .b-cielo svg{filter:blur(1.2px);transform:scale(1.02)}
+.lab-ang .b-suelo svg,.lab-ang .b-cenital svg{filter:blur(.8px);transform:scale(1.02)}
+.lab-mov{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+.fr.ej{background:#202020}
+.c-port{grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr)}
+.c-planta{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.c1{grid-template-columns:1fr}
+.body>*{flex-shrink:0}
+.qs.fila3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em;margin-top:.6em}
+
+/* ===== 26 octubre: imágenes reales ===== */
+.c11{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cred{font-size:.44em;line-height:1.35;color:var(--mut)}
+.pie{margin-top:.6em}
+/* ¿qué ángulo es? */
+.angq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55em .6em}
+.aq{background:#202020}
+.aq .aqi{position:relative;aspect-ratio:16/9;background:#0d0d0d;overflow:hidden}
+.aq .aqi img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;display:block;background:#0d0d0d}
+.aq .num,.lc .lcn{position:absolute;left:.4em;top:.35em;z-index:3;background:var(--acc);color:#1b1b1b;font-size:.72em;font-weight:800;border-radius:.3em;padding:.06em .48em}
+.aq figcaption{display:block;padding:.38em .6em .45em;min-height:2.5em}
+.aq figcaption span{display:block;font-size:.56em;line-height:1.35;color:var(--txt)}
+.aq figcaption b{color:var(--acc);font-size:1.12em}
+/* tres movimientos y laboratorio con vídeos reales */
+.tres{align-items:start}
+.tres .vid video,.lc .vid video,.clipv video{aspect-ratio:16/9;flex:none}
+.vid.clipv figcaption,.tres .vid figcaption,.lc .vid figcaption{font-size:.42em}
+.labclips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em;align-items:start}
+.lc{position:relative;display:flex;flex-direction:column;gap:.45em;min-width:0}
+.lcr{background:var(--card);border-radius:.4em;padding:.45em .6em .55em;display:flex;flex-direction:column;gap:.25em}
+.lcr .ico{width:100%;max-width:9em;height:auto;background:#1d1d1d;border-radius:.3em}
+.lcr b{color:var(--acc);font-size:.68em}
+.lcr span{font-size:.55em;line-height:1.38}
+/* fotos de la historia del movimiento */
+.fotos4{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.h10{height:10em}.foto.h10{min-height:0}.foto.h10 img{object-fit:contain;background:#111}
+/* planta de cámara con fotogramas reales */
+.planta{width:100%;height:auto;display:block}
+.lab-eje{grid-template-columns:minmax(0,.86fr) minmax(0,1.55fr)}
+.lab-eje .izq{background:#1b1b1b;border:1px solid var(--linea);border-radius:.4em;padding:.25em;min-width:0}
+.lab-eje .planta{max-height:24.5em;margin:0 auto}
+.lab-eje .monitor{position:relative;aspect-ratio:2.4/1;background:#000;border:1px solid #444;border-radius:.4em;overflow:hidden;box-shadow:0 .4em 1.4em rgba(0,0,0,.45)}
+.lab-eje .vv{position:absolute;inset:0;display:none}
+.lab-eje .vv img{width:100%;height:100%;object-fit:cover;display:block}
+img.esp{transform:scaleX(-1)}
+.sim{position:absolute;right:.6em;top:.55em;z-index:4;font:700 .42em/1 "Segoe UI",Arial,sans-serif;letter-spacing:.12em;color:#fff;background:rgba(190,60,48,.9);padding:.42em .62em;border-radius:.3em}
+.lab-eje[data-cam=A] .vv-A,.lab-eje[data-cam=B] .vv-B,.lab-eje[data-cam=C] .vv-C,.lab-eje[data-cam=D] .vv-D,.lab-eje[data-cam=E] .vv-E,.lab-eje[data-cam=X] .vv-X{display:block}
+.lab-eje[data-cam=A] .tx-A,.lab-eje[data-cam=B] .tx-B,.lab-eje[data-cam=C] .tx-C,.lab-eje[data-cam=D] .tx-D,.lab-eje[data-cam=E] .tx-E,.lab-eje[data-cam=X] .tx-X{display:block}
+.lab .botones.b6{grid-template-columns:repeat(6,1fr)}
+.lab-eje .pc{cursor:pointer;opacity:.42;transition:opacity .3s}
+.lab-eje .pc .cono{opacity:0;transition:opacity .3s}
+.lab-eje[data-cam=A] .pc-A,.lab-eje[data-cam=B] .pc-B,.lab-eje[data-cam=C] .pc-C,.lab-eje[data-cam=D] .pc-D,.lab-eje[data-cam=E] .pc-E,.lab-eje[data-cam=X] .pc-X{opacity:1}
+.lab-eje[data-cam=A] .pc-A .cono,.lab-eje[data-cam=B] .pc-B .cono,.lab-eje[data-cam=C] .pc-C .cono,.lab-eje[data-cam=D] .pc-D .cono,.lab-eje[data-cam=E] .pc-E .cono,.lab-eje[data-cam=X] .pc-X .cono{opacity:1}
+.lab-eje .tf{font-size:.66em}
+.salto{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:.55em;align-items:center}
+.sf{margin:0;background:#202020;border-radius:.4em;overflow:hidden;border:1px solid var(--linea)}
+.sf .sfi{position:relative}
+.sf img{width:100%;aspect-ratio:2.4/1;object-fit:cover;display:block;background:#111}
+.sf figcaption{font-size:.56em;line-height:1.35;padding:.45em .6em}
+.sf figcaption b{color:var(--acc);font-size:1.15em;margin-right:.25em}
+.sf.mal{border:2px solid #d0584a}
+.fl{font-size:1.7em;font-weight:800;line-height:1}
+.fl.ok{color:#7cc483}.fl.mal{color:#e0614f}
+.salto+.cred{margin-top:.35em}
+.c-cob{grid-template-columns:minmax(0,.78fr) minmax(0,1.55fr)}
+.c-cob .ilusbox .planta{max-height:24em}
+.minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35em;margin-bottom:.55em}
+.mf{margin:0;background:#202020;border-radius:.3em;overflow:hidden;border:1px solid var(--linea)}
+.mf img{width:100%;aspect-ratio:2.4/1;object-fit:cover;display:block;background:#111}
+.mf figcaption{font-size:.46em;line-height:1.3;padding:.3em .42em}
+.mf figcaption b{color:var(--acc)}
+.c-reto{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.rfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42em}
+.rf{margin:0;background:#202020;border-radius:.3em;overflow:hidden;border:1px solid var(--linea)}
+.rf img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}
+.rf figcaption{font-size:.52em;padding:.25em .45em}
+.rf figcaption b{color:var(--acc)}
+.plr{position:relative}
+.plr .planta{max-height:21.5em;margin:0 auto}
+.plr .solu{position:absolute;inset:.35em;background:#202020;display:flex;align-items:center;justify-content:center}
+.plr .solu.oc:not(.rev){opacity:0!important;filter:none!important}
+body.claro .plr .solu,body.claro .lab-eje .izq{background:#f1eee8}
+/* enlaces a vídeos (YouTube y Vimeo) */
+.enlaces{display:flex;flex-wrap:wrap;gap:.4em}
+.enlaces.col{flex-direction:column}
+a.yt{display:inline-flex;align-items:center;gap:.55em;background:var(--card);border:1px solid var(--linea);border-radius:.45em;padding:.42em .7em;color:var(--txt);text-decoration:none;font-size:.62em;line-height:1.25}
+a.yt b{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;background:#c4302b;color:#fff;font-size:.85em;flex:none}
+a.yt span{display:flex;flex-direction:column}
+a.yt i{font-style:normal;font-size:.8em;color:var(--mut)}
+a.yt:hover{border-color:var(--acc)}
+.videoteca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55em}
+.vt{background:var(--card);border-radius:.4em;padding:.55em .65em;display:flex;flex-direction:column;gap:.3em}
+.vt-t{font-size:.7em;font-weight:700;color:var(--acc)}
+.vt-d{font-size:.58em;line-height:1.35}
+.vt-q{font-size:.48em;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.vt a.yt{margin-top:auto;font-size:.56em}
+.mv-c em{font-size:.5em;line-height:1.3;color:var(--mut);margin-top:.25em;font-style:normal}
+.mv-c em i{font-style:italic}
+
+
+.doclab{font-size:.5em;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin:0 0 .3em}
+.gui.papel{background:#fff;color:#1b1b1b;border:1px solid #cfcfcf;box-shadow:0 .5em 1.6em rgba(0,0,0,.45);border-radius:.18em;padding:1em 1.3em}
+.tabla.papel{background:#fff;color:#1b1b1b;border-radius:.18em;overflow:hidden;box-shadow:0 .5em 1.6em rgba(0,0,0,.45)}
+.tabla.papel th{background:#ececec;color:#1b1b1b;border-color:#d2d2d2}
+.tabla.papel td{background:#fff;color:#1b1b1b;border-color:#e2e2e2}
+.papel.svgp{background:#fff;border:1px solid #cfcfcf;border-radius:.18em;padding:.5em;box-shadow:0 .5em 1.6em rgba(0,0,0,.45)}
+.leyenda{font-size:.5em;color:var(--mut);margin-top:.5em;line-height:1.45}
+.rayado{font-family:"Courier New",Courier,monospace;font-size:.52em;line-height:1.45;background:#fff;color:#1b1b1b;border:1px solid #cfcfcf;border-radius:.18em;padding:1em 1.2em;box-shadow:0 .5em 1.6em rgba(0,0,0,.45)}
+.rayado .rfila{display:grid;grid-template-columns:2.1em 2.1em 1fr;align-items:stretch;min-height:3.4em}
+.rayado .rg{display:flex;flex-direction:column;align-items:center;padding-bottom:.35em}
+.rayado .rnum{font-size:.8em;font-weight:700;color:#1b1b1b;margin-bottom:.2em}
+.rayado .recta{flex:1;width:0;border-left:2px solid #1b1b1b}
+.rayado .ondul{flex:1;width:7px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="12" viewBox="0 0 7 12"><path d="M3.5 0 Q0.5 3 3.5 6 Q6.5 9 3.5 12" fill="none" stroke="%231b1b1b" stroke-width="1.4"/></svg>') repeat-y center}
+.rayado .rtxt{white-space:pre-wrap;padding-left:.6em}
+.rayado .per,.gui.papel .per{color:#2d5570;font-weight:700}
+.rayado .aco,.gui.papel .aco{color:#2c6b3f}
+.gui.papel .enc{color:#1b1b1b;font-weight:700}
+.cita{border-left:.18em solid var(--acc);padding:.3em 0 .3em .9em;margin:.15em 0 .75em;font-size:.72em;line-height:1.5;color:var(--txt)}
+.cita .trad{display:block;margin-top:.4em;font-size:.86em;color:var(--mut)}
+.cita .src{display:block;margin-top:.4em;font-size:.82em;color:var(--pieb)}
+.chips{display:flex;flex-wrap:wrap;gap:.45em;margin:.3em 0 .9em}
+.chip{font-size:.62em;padding:.35em .8em;border:1px solid var(--linea);border-radius:2em;background:var(--card);color:var(--txt)}
+.cadena{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.2em 0 .8em;font-size:.62em}
+.cadena span{padding:.45em .8em;background:var(--card);border:1px solid var(--linea);border-radius:.25em}
+.cadena i{font-style:normal;color:var(--acc)}
+.si{color:var(--verde);font-weight:700}.no{color:var(--rojo);font-weight:700}
+.refs{font-size:.56em;line-height:1.5}
+.refs p{margin:0 0 .55em;padding-left:2em;text-indent:-2em}
+.refs .rh{font-weight:700;color:var(--acc);text-indent:0;padding-left:0;margin-top:.7em;letter-spacing:.06em;text-transform:uppercase;font-size:.9em}
+.refs .nota{color:var(--mut);text-indent:0;padding-left:0;margin-top:1em}
+.pie{font-size:.7em!important;color:var(--pieb)!important;line-height:1.5;margin-top:.8em;border-left:.16em solid var(--linea);padding-left:.75em}
+.pie b{color:var(--acc)}
+.pie.crit{border-left-color:var(--rojo)}
+.pie.crit b{color:var(--rojo)}
+body.claro .gui.papel,body.claro .tabla.papel,body.claro .rayado,body.claro .papel.svgp{box-shadow:0 .2em .7em rgba(0,0,0,.18)}
+.hsel{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;margin:0 0 .35em;font-size:.5em}
+.hsel span{color:var(--mut);margin-right:.3em;letter-spacing:.08em;text-transform:uppercase;font-weight:700;font-size:.9em}
+.hsel button{font:inherit;color:var(--txt);background:transparent;border:1px solid var(--linea);border-radius:2em;padding:.22em .85em;cursor:pointer}
+.hsel button:hover{border-color:var(--acc)}
+.hsel button.hon{background:var(--acc);border-color:var(--acc);color:#1a1a1a;font-weight:700}
+.tabla.papel.htab tr.hil td{background:#fbe3b8!important}
+.tabla.papel.htab tr.hil td:first-child{box-shadow:inset .25em 0 0 #e8a33d;font-weight:700}
+.hlit{font-family:"Courier New",Courier,monospace;background:#fff;color:#1b1b1b;border:1px solid #cfcfcf;border-radius:.18em;padding:.45em .7em;font-size:.42em;line-height:1.4;box-shadow:0 .5em 1.6em rgba(0,0,0,.45)}
+.hlit div{padding:.12em .4em;border-radius:.15em}
+.hlit div.hil{background:#fbe3b8;box-shadow:inset .25em 0 0 #e8a33d}
+.hlit .hper{color:#2d5570;font-weight:700;margin-right:.4em}
+.hcam circle{fill:#fff;stroke:#1b1b1b;stroke-width:1.4}.hcam text{fill:#1b1b1b}
+.hcam.hil circle{fill:#e8a33d;stroke:#8a540c;stroke-width:2}
+.hpn rect{fill:#f1ede4;stroke:#bdb6a6;stroke-width:.8}.hpn text{fill:#1b1b1b}
+.hpn.hil rect{fill:#e8a33d;stroke:#8a540c;stroke-width:1.4}.hpn.hil text{font-weight:700}
+body.claro .hlit{box-shadow:0 .2em .7em rgba(0,0,0,.18)}
+.rleg{display:flex;flex-direction:column;gap:.42em;margin:.1em 0 .55em}
+.rleg .ri{display:grid;grid-template-columns:2.6em 1fr;gap:.6em;align-items:center}
+.rleg .ri svg{width:2.6em;height:auto;display:block}
+.rleg .rt{font-size:.6em;line-height:1.36;color:var(--txt)}
+.rleg .rt b{color:var(--acc)}
+.gui.papel.litb{font-size:.4em;line-height:1.3;column-count:2;column-gap:2.4em;column-rule:1px solid #e2e2e2;padding:.8em 1.2em}
+.litb .bt{display:block;margin:.1em 0 .45em;padding-top:.3em;border-top:2px solid #e8a33d;color:#8a540c;font-weight:700;font-size:.95em;white-space:normal;font-family:"Segoe UI",Roboto,Arial,sans-serif;break-after:avoid}
+
+
+
+/* ===== versión del alumnado: sin edición ===== */
+.solo-prof,#bguardar,#bguion,#url,#fmt,.reloj,#idn{display:none!important}
+body.edit-on [data-k],body.mover [data-k]{outline:none!important;cursor:auto!important}
+</style>
+
+<script>
+/* Las imágenes de Wikimedia Commons a veces fallan si se piden muchas a la vez: se reintenta con pausas. */
+window.__rt=function(im){var n=+(im.dataset.n||0),base=im.dataset.src||im.getAttribute("src");im.dataset.src=base;
+  if(n<4){im.dataset.n=n+1;setTimeout(function(){im.src=base+(base.indexOf("?")<0?"?":"&")+"r="+(n+1)},[900,2200,4500,8000][n]);return}
+  if(im.dataset.alt&&!im.dataset.t){im.dataset.t=1;im.dataset.n=0;im.dataset.src=im.dataset.alt;im.src=im.dataset.alt;return}
+  im.style.display="none";var p=im.closest(".foto,.fr");if(p)p.classList.add("fallo")};
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".lab .lb");
+  if(b){var L=b.closest(".lab");if(b.dataset.ang)L.dataset.modo=b.dataset.ang;if(b.dataset.cam)L.dataset.cam=b.dataset.cam;
+    if(b.dataset.mov){L.dataset.mov=b.dataset.mov;L.classList.remove("pausa")}
+    L.querySelectorAll(".lb").forEach(function(x){x.classList.toggle("on",x===b)});e.stopPropagation();e.preventDefault();return}
+  var pc=e.target.closest(".lab-eje .pc");
+  if(pc){var L2=pc.closest(".lab");L2.dataset.cam=pc.dataset.cam;L2.querySelectorAll(".lb").forEach(function(x){x.classList.toggle("on",x.dataset.cam===pc.dataset.cam)});e.stopPropagation();e.preventDefault();return}
+  var p=e.target.closest(".lab .lpausa");if(p){p.closest(".lab").classList.toggle("pausa");e.stopPropagation();e.preventDefault();return}
+  var v=e.target.closest(".vb");
+  if(v){var sl=v.closest(".slide"),vd=sl&&sl.querySelector("video");if(vd){vd.preload="auto";var t0=+v.dataset.t,t1=+(v.dataset.t1||0);
+      var ir=function(){try{vd.currentTime=t0}catch(x){}vd.__fin=t1||0;var pr=vd.play();if(pr&&pr.catch)pr.catch(function(){})};
+      if(vd.readyState>=1)ir();else{vd.addEventListener("loadedmetadata",ir,{once:true});vd.load()}}
+    e.stopPropagation();e.preventDefault();return}
+},true);
+document.addEventListener("timeupdate",function(e){var vd=e.target;if(vd&&vd.__fin&&vd.currentTime>=vd.__fin){vd.pause();vd.__fin=0}},true);
+</script>
+<script id="semilla">window.__REA_SEM__={"edit":{"portada|1":"<br>","mapa|20":"Ayudante de dirección con producción","notacion|16":"<b>Nota.<\/b> En la plantilla del módulo se pueden combinar el emplazamiento y el sujeto, escribiendo en la columna de escala «PM (Nora)»."},"sty":{},"pos":{},"add":{},"off":[],"nopdf":[],"esc":1};</script></head>
+<body>
+<div id="stage"><div id="deck"></div></div>
+<div id="fmt" aria-label="Formato">
+ <div id="fmtCab"><b>Formato</b><span id="fmtObj">—</span><button id="fmtMin" title="Plegar o desplegar el panel">–</button></div>
+ <div id="fmtCuerpo">
+  <div class="fr"><label>Tipografía</label><select id="fmtFam">
+    <option value="">Original</option>
+    <option value="Calibri,Carlito,Arial,sans-serif">Calibri</option>
+    <option value="Arial,Helvetica,sans-serif">Arial</option>
+    <option value="Verdana,Geneva,sans-serif">Verdana</option>
+    <option value="'Segoe UI',Roboto,sans-serif">Segoe UI</option>
+    <option value="Georgia,'Times New Roman',serif">Georgia</option>
+    <option value="'Times New Roman',Times,serif">Times New Roman</option>
+    <option value="'Courier New',Courier,monospace">Courier New</option></select></div>
+  <div class="fr"><label>Tamaño</label><div class="fx"><button id="fmtMenos" title="Más pequeño">−</button><span id="fmtTam" title="Pulsa para volver al tamaño original">100 %</span><button id="fmtMas" title="Más grande">+</button></div></div>
+  <div class="fr"><label>Color</label><div class="fx"><i class="fsw" data-c="#e8a33d" title="Naranja"></i><i class="fsw" data-c="#7fa8c4" title="Azul"></i><i class="fsw" data-c="#8fbf96" title="Verde"></i><i class="fsw" data-c="#c98878" title="Rojo"></i><i class="fsw" data-c="#efefef" title="Blanco"></i><i class="fsw" data-c="#a0a0a0" title="Gris"></i><i class="fsw" data-c="#1b1b1b" title="Negro"></i><input id="fmtCol" type="color" value="#efefef" title="Otro color"><button id="fmtSinCol" title="Quitar el color">Ø</button></div></div>
+  <div class="fr"><label>Fondo</label><div class="fx"><i class="fbg" data-c="#3a2a16" title="Ámbar oscuro"></i><i class="fbg" data-c="#1f2d36" title="Azul oscuro"></i><i class="fbg" data-c="#1f3324" title="Verde oscuro"></i><i class="fbg" data-c="#3a2320" title="Rojo oscuro"></i><i class="fbg" data-c="#f5f2ea" title="Papel"></i><input id="fmtBg" type="color" value="#3a2a16" title="Otro fondo"><button id="fmtSinBg" title="Quitar el fondo">Ø</button></div></div>
+  <div class="fr"><label>Estilo</label><div class="fx"><button id="fmtB" title="Negrita"><b>B</b></button><button id="fmtI" title="Cursiva"><i>I</i></button><button id="fmtU" title="Subrayado"><u>U</u></button></div></div>
+  <div class="fr"><label>Alinear</label><div class="fx"><button class="fal" data-a="left">Izq.</button><button class="fal" data-a="center">Centro</button><button class="fal" data-a="right">Der.</button><button class="fal" data-a="justify">Just.</button></div></div>
+  <div class="fr"><label>Interlineado</label><div class="fx"><button id="fmtLhMenos">−</button><span id="fmtLh" title="Pulsa para volver al original">auto</span><button id="fmtLhMas">+</button></div></div>
+  <div class="fa"><button id="fmtCopiar">Copiar formato</button><button id="fmtPegar">Pegar formato</button><button id="fmtRest">Formato original</button><button id="fmtOcultar">Ocultar bloque</button><button id="fmtNuevo" title="Añade un cuadro de texto en esta diapositiva">+ Cuadro de texto</button><button id="fmtQuitar" style="display:none">Borrar cuadro</button></div>
+  <div class="fh">Con texto seleccionado, el color y B/I/U se aplican solo a ese trozo; sin selección, a todo el bloque. En «Mover», Ctrl o Mayús + clic elige varios bloques y el formato se aplica a todos. El panel se arrastra por su cabecera.</div>
+ </div>
+</div>
+<div id="barra">
+  <button id="bant" title="Anterior (←)">◀</button><span id="cont">1 / 1</span><button id="bsig" title="Siguiente (→)">▶</button>
+  <span id="idn"></span>
+  <button id="brev" title="Revelar (Enter una a una · R todas)">Revelar</button>
+  <span class="grupo extra solo-prof"><button id="bedit" title="Editar texto y formato (E)">Editar texto</button><button id="bmover" title="Mover bloques (M)">Mover</button><button id="breset" title="Deshace los cambios de esta diapositiva · con Mayús pulsada, los de toda la presentación">Restablecer</button></span>
+  <span class="grupo extra solo-prof"><button id="bocul" title="No se proyecta ni sale en el PDF">Ocultar diapositiva</button><button id="bnopdf" title="Se proyecta, pero no sale en el PDF del alumnado">Fuera del PDF</button><span id="chip"></span></span>
+  <span class="grupo extra"><button id="bpdf" title="PDF para el alumnado, con las respuestas a la vista">PDF</button><button id="bpdfc" title="El mismo PDF con fondo blanco, para imprimir en papel">PDF claro</button><button id="bguardar" title="Descarga el archivo con tus cambios dentro (Ctrl+S)">Guardar copia</button></span>
+  <span class="grupo extra"><button id="bguion" style="display:none" title="Abre el guion de seguimiento, sincronizado">Abrir guion</button><input id="url" style="display:none" placeholder="URL de Apps Script /exec" title="Solo si el guion va en otro ordenador"><button id="bayuda" title="Cómo funciona">?</button></span>
+  <div class="sp"></div>
+  <button id="bmenos" title="Todo más pequeño (−)">A−</button><span id="tamd" title="Pulsa para volver al 100 %">100 %</span><button id="bmas" title="Todo más grande (+)">A+</button>
+  <button id="bojo" title="Ocultar los botones de preparación (H)">👁</button>
+  <button id="bpres" title="Pantalla completa (F)">Pantalla completa</button>
+</div>
+<div id="msg"></div><div id="err"></div>
+<script>
+const LOGOFALLBACK="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALIAAABDCAYAAAA4RF/UAAAUk0lEQVR4nO1de3Bc1Xn/fffefe9KWkmWrLdkI+MnbwNxHOwAcQKEMC5pEoZkOtO0mfGU0KRkQpoybf9IOpmkQCcwU5ompQ2kJRDbLQnJGBsb48SADdgxtmNjWZL1sN5a7Wrf9/H1j13t7tXelfauFa8l7m9Gs/fevec737n7u+d85/u+c0SNjY2wYGGxQyi3AhYsLAQsIltYErCIbGFJwCKyhSUBi8gWlgQsIltYErCIbGFJQCpn5XZJxGdvbedWWxArW+pxvm8YPVEnfnVijCLxZDlVs7DIQOUKiHidEr/0F6vQGO8CmABOXWcIGKJ6/NkvRjAajFFZlLOw6FAW00ISBdyxfjkaE10AASBOfQIgaKhVR/HZm1vLodqSwLZt2/jpp5/mRx55hCsrK8utzmVBeYgsED5+TRNopr+dRWZRADYss8z3UlBZWYlNmzYBADo6OtDc3MyCsPSfZdlsZE7GAFuKu8xIkzh9wAwtES6XaosaVVVV8Hg8mXOfzwcicxaaIAjYvHkz19fXg4gQi8Wwb98+isViC63ugqF8k72c3jifzFwurSwA2L59O3/sYx+DJGXp0dTUxM8++ywlEokyalYY5R1zcsmsMzOQMjUslAUdHR0QRVF3ze/340o2UcpPZCMyWygrNE0rtwqmUT4iz+6B08eU7o3tglIevSygt7cXqqrqrsViMTBfuaOkKRv5wa2tfH3NJNatbML7Z3oQk2rwH28ruDA4lulLiQhXN1fxJ9d60eQKg+QYGurrcLwvgqcOTlFCznlAhMz8DsgeS2BcXxnEv26v4VAkAYCgii78PujBrqP9JMspkkuigOuavfy5qyVsufYq2AXg0MkLeH1Iwu5jF8nsg6/1Ovnzq33Y1ODENSsaMRiIYt+ZEbx4Poa+iemixgtJFNFR4+XbGlxos6sQ4xHUVnjhctjRNzwOzeFFr2LDoZEYeiZCpKhXXu/38ssv09DQENfV1YGIoCgK9u7de8Xax4AJIv/5J9r5kZsG0/OwbrSuAZgnsPGqq3D398cgCIRP3tTGD39UQAv1AxxJ3coAeBjr1ghgRxs//ko3AWnuziJw7rEdKjbVTgO1MzKSuHN5GMtcLfz0az0kEGHtcjf/ZJsETkSA4d8DDNzmB26qkOCVGvinRy4Wbaz4XRJ/+0YXtvpDAIcg94yijoEH6oENXif+5i0bT0TlgvKWV1fyF9Y34HZPCI1KAFDjKb09AHMQUIE1tQB4GmBgh1/C6WQV7xoXsW8geEVFMhVFwZtvvrmoDL2iibylOZCegFGGbARGo9qF61bW8mdurMbn2i4AGfuKQUzg9OMQSEOna1wnk4DM90Zknu3NcIgqPtMYwE+cDtgE4LEHPw4eeTVbLl3WLSr4fHMIvzlt57Fwct4fRBAIm9sqsLVOBmTo5BEDy8Q4fIKKCYOykiDgU6tq+ZvX+OAO9KTK8ywZunakoSlYKypYW0+4r9rDTw94cWwoYHoUsZBC8aaFHEaKXXoy20TGzx4UwLGe1H06cyGHzAQAOcMoZcUVTWZmOCiJRr+bR4NRCsdlEBmQhIFqF/DpG1rx7Btd8zZtmcfGX17vBtSxfHMHKOiHrXA58Nidq/lOugAODmTbMbstKEBmpC5usEXx5AoHvidW8KuDIVK18pNZkiTU1NSAiBAIBDCXWVFTUwObzYZYLIZQKJRnS1dWVmLr1q1MRKipqcHw8DAURcGRI0coEAgsjL5F35meiKV+DD2ZkQgUtHdnyAwikLsaQFgnEzBJZjBYUxCJJfEvuw7juU/ZQIqcRxIXKbinbgr/47Ajnph72G6vsmM5hfJehpnzuLsasn0awHTma59D4r+9uRZ3cBc4bbNTNmUkvy2Yi8yAmxN4tInA8PHewTCpZfQctLa24uGHH2an0wkgRepdu3Zh//79pCjZSbgkSdixYwd3dnZmXHNvvfUWXnjhBVIUBS0tLbj77rt5/fr1hp3Bfffdx2fPnsVzzz1Hk5OTl6SzOa+Fzt+bDSlnvQ3Zc/0xA0SQ7dU6Wbl/ZFguv14VQFgmaMwYmIxgICIY+6HB8AsxNHmFObs3r8uJu67vgIMT2Tbk1M2ihOPjCgYns5M9n9uFv7vrOnyyKgxoiu5+Ixm6dhpcm7nPIzK+2Ua4cZm7rF3yAw88wA6HI3OuKAo2btwIm82mu6+jo4Pb29t1/uU77rgDNpsNq1ev5kcffZQ3bNhQcETTNA2dnZ341re+xS0tLZekc/FENiCVGTIrmoZXjvQayy2SzBqJ6NGaMDoZIgCIKUQHp+oLkqTKLeKr91w/Z7M8gszXaj0FiTiRAHad14dmb6gGb0qeBivxvDakZBCCNh92h/14PNSKJ2wfwT9r1+CpsUq8q1aBbfb8cumyPo7jyx0e1HkcZSNzMpnMMw+MbHcjf7OmaVi1ahXv2LGj6Prcbje2b99+Se01ZVrkmg/ZYXL2BBBZb8VMr8aEwUQl3hmYNes3skczZgYBoh0gAWBAIwd+H2vEN3afytwbSyp46Wg/HrjfDUGOZkWmZYpaEu3JLlRV+DAVypoFubi63ouOahEcl9PK6k2EPsWJvlAko2Gz38Pf+GgjPNG+7E05bdAECfvDlfju2yMIJVQChgGcy9T3XwBub/bxo1d7Ua2EDc2MG50xbF7uwf92J6Etwsnfgw8+aDoKuGrVKjQ1NWFwcLCkOs3lWhS0XfVkVsmBbmUF9h7tRiQmI26rxe4jo5SUZb0sI7sYKeKfm3bhL3+pUmAqmKPAaJ5KgYiMnrAPKx1ZGbl6+TiMGknhqXzKwOuy44419eDEhTz7mAhQRAe61CoEIyl/BRHhtiYnmuWRlEdwVhkWJbwWr8d3jg5SOKEPKORi/8A0CWIlf7vDDh8n8zRjOYEvtVXgzZEID4UTxuPyFYpYLAa325051zQNw8PDOHnyJACgqakJ69atMyx766238s6dO0tqr/mkoTnIrLGA13p9+MF+FYOjJ3IUKvCWzSJCbg8+qngRmBqYV524JtD+6XZe6TyhkzGjV5VbxEN3rsDXXzyVV9YnaXyd2G84MoCB8TjjhaN9mUsNFQ7+wmoPWB5JtZ31ZD4etuMHR/oRjuW8sAVwcDBCm5ZV8b0+JeWynPXztUoJXNfgx9C54XllXano7+/Hz3/+c7pw4YLONNmyZQvff//9eb12Z2dnyXWZs5HnmIhpIBwYrMHXXpigwdGpot4qnU1sJLsIxBMydh44hqBmz5NBBIgso50uwu9z68oREdY1VqLNby8wMSMMcAUmNUdGm00ratFqjxna9ezy4hiWY66gSS5kRcHbSjXCotNwAqhFQ9jUsRw+t6v4h3EFYXJyEk8++ST19vbm2dcHDx40TAlNJksPChVNZJqLcASoghP/9GsTOcQEgHhByBzTBIzaW/MmnzNEq6Q46p2q7ml6HBJu6/ACctyw/jCLeKVXQWg61Safx40bmyugxUJ6HdN1DCcEvHysu3ilAZweHMe0t85wogoC1iUuwkPqojOSBUHAM888Q7JceGQaHx/PI/js/A5TdZq5uRCZGYR3Rv0YLjIfISsQxmQ2aSWFojJ995VuQBAMyVztEfG1bVfpylTYma93jep61dy6w6IXx4cimfu9lOQ1PFig9wbOqz4ENbspzfvHJunw2R7dCKKTGw1C0BZf8tSJEycwNjY2Z5KR0+k0nfA/F0yYFqmEdyMya2C8fipYuOyccpFPZpPQmDESZkzBl5GnM300GfXJfvi9TgZSZsXqeg9aKqU8EwEEsCDgnYtR9I6HM9q01fnhdwkFR4/zvf0ITRt7RubWHWAiQzK3La/Fho5L86+WA319ffOmgi50brPpgIgRmRnAeFQsWKygLB0ZLo3MgWiSfn2edPJy5fvtMupcqaHLbRd4c6sdUJM6XWbqj5AT72ptOvnLxTAqhKRxwEOygTylLfLU7K70SII8MnM8Ao5MlSS3nLh48eJlT/ksKSAym8wMYGyihJj5ApI5oTD29agQ7C6dvBk5VU4Bf72lCQBQ45bwkZqYQf2pj/NTCg6890FGtkAEB6mpKB6QT2YiCKLJF3lGNqvIOKRnkZmTMWhR8718uWG32y97neb9yDkJPESUzS0o1dyZKafLzTAvT9MYPUMBnJtw4qqK/AWtxArqeAx+j51XVNvQ4OVUvHsGM65w0YEhqR7B2LmMBh6XE9esagWoN3OvLq9CTeJLy5P44n0Ozg2SZAJDM3+G53LOM9W3e+EsyMuLhbR9i4V508KgZy5F7/lyM0qRGWeJ3uENBhOnVM/c7FXxyC12/OM97aCZSdQsM2E0ksSP3ujRyfU4bXxtR33evbN7ZiKABGSeiYDsccYMNjgvZHdDkkC2y9+7LUaUZlrMIrPproMA2Nxzk7mEldTReBL/vfcYYnAaktklMe5tl+EPnzP4HgARRqgaAXbpWsRyHOp476x706dzETHH7i70/VwyBI8PQmWt6efwYYQpIudnmM18miOdqjE+6BvPyiwo1zxCCcaQWlVAZwM/c855HBLeGBYxFZxll7IGToRNE/FSydw3PoVTfYs3snc5cQlpnCiZdJqm4cSZbr3MHFkkMGrtcXNC0wjGFHry4KReXpFkDqo2vPYH/SqWlMIqOBkuqVe9FDKf0qoQVEp8oz9kuMQ0Tuh/GBPCyOnPl5k+Fwio96jwV5l3aakao2dSQRBeU2QGAe+PJNA7Gc9vjSCAHJ6STYRSyBxpvwG/GJUwnSgu5P1hh0mvRTpLJv2jGK52KAIaA6NhpH81NkgBZdgRQ1ulxIEp8zWE4oxhRycqk8dSFwqsNAEo8xFlB96O1oHZYGmUIEJw+kAcLbCcifCHkIDjE6kop85DkftZ6DjH9RPXCKeUCrx58F2KzbOyxUIW5vORcelkZmZcHA0gTLXwYhK5hJohs9sO/P291fjycwICs23WeRCKJunxl0/zj+6xAWo2z3guMofgxpHzY8ZNlxwQ/I1AYCQv4w0MsLcabymr8MM9ry9Q71le37EoinkutIV2qQ0NDaG2tnbB5JaYxqkncym6KCrj9EAUNzch+yLkkE2Ahqtco/jxl+r4pZN1OHAqQNetXcnLXBq08BAcahjjXItfvtWdV7vGjJ6JGPqnHWhxG8vXrQEUJLw/RrgwGjRsSSSh0PsDU9zsTT+CWWQWCLBdubtJmUZfXx+am5t1e7+dOXMGuev1ACAYDJIoirqZfjgcxvHjx2m+EPXJkycxey3fpeybUTSRM/Zfbm/GlCWJSTLLGtGRySa+pfl8KpyZictCR+arXcN4bCPw2E1g8PHsPUyIqMNw2Vfyi2+cz6s9nCR6e7qFWzzd+kCDAZkn44yfvhssqGskGsfxs92468Zse3PJzIlpqMNnzT2AKxg7d+6kYDDIM7t6JhIJ7Nu3Ly+bbXx8HE888QRt3LiRmRk2mw2HDh2iYtIxDx8+TAC4oaEBzIxoNIp9+/aV3D2b6pEz0axCZDYBWdHw4uvd+OJaD/xSpCCZ9fXp63YKGrY0hfGigfxIXMbuowP47J/6gPj0nGQekd0YmC68O77GjCRsqaelKPlkVpNA2MDbsUihqir27NlT1K/a19eHvr6+kgiYJvOCwLTXIt/vW3pyyHRcpd1dufm4nDejnzsCCEDUr+zNxVAgjp6gZFwufaxJTvRQCwLT0Tl1vSi7ETJK3k8ff2J1NVr8zkWXO7xUUEL2mzG5SDQfSk3KGp55pRtnYu0lkVmGgHcnq1EIUzGN/u2oChLEgmSeSNrw4/3n59W1f3QKU0nBUA4BWG5P4K519UW128LCo2giT6r1uh9RRy7JieGIu0DJuRGOq/SVHw9gUFxrisxMhMGIHbsPdRUcnhRVw3sXpjGg1et9uOljGRJe7bOje2T+BQHTqkQnk/n5FjPHohLDvS1JdDZUWb1yGVA0kX+4R8O5YD6ZNZsPjx+owcBwoGR7ZzwYp/u+d4qeOVqJKLvmJbOsCXi1x42vvCTPaxIMBxP08C9GMeVeqSNzQhPwq34P/v3tUFF6T0diePX9QUThKEjmFgrgr9bIqHDMvSmMhYWH6X9P1tHo409//FqQGsXp7nEcOT1CofDCbDdKRPBXuPgzN9fh6soQmvw23HLtKkCVEVME7PndCQyEbHjtA8bpvilTL47DLmFdazVvvnYlogkFB97rQvfQlKlNA2u9dv7+tirc4Et7OAxTNAmDtkb8w8EpvNM7aUpHr8OGT3VWcQ2H0Z+w48CFMMVkc+vY2tra8NBDD7HLlcrLfv7553H06FG6lPVwiwGm/cg9F6fpqZ/99o+hC5gZk8Eo/efe3pyrIwsiO5FU8F7XKL3Xlb83RrGYiMi08w9xXn+LBDtnvRcAdN6UJnkQz9zmxsE1TfybARGHu0YpGjPOHfE4HfhIs5v/ZHUlNnrCEOMhgAFFEiCTn/d1TVg7dBaBsv7n08UGZsab/Qm8u6YGmyomDHcBnTmXlChu90dxu1+AsrGaR1QvpsUKHHn/HGKxGFa3N2KlW0E9hSHJUYCjQEJf3qfmuCAtzAmLyCYxGU7Qc6c03rC1Dr7E6JxkJgYYGqTYBJp4AmBg9QqknM88lNllt9B2tDSTfW8xeV4socDq5cPhs8P0nTdCiJOjcCbgLD+zoftvtgco51pccGJYtkO7AvZKXgywiFwi9ndF6KkPqhGXvH8UMh+a9uLkWGk52R9GWEQuEUlZwfO/66Wvvqbig4hr4cgsCHiPm/D08TCCsfn/bcRsTExMYDpnfw2jHeSXIiwiXyKO9EzR198QsTvQgaQzHWUskcwJ9zI8P9WCr+8ZoP5x40y8+RAOh/Hb36a8St3d3RgcHJw3E20pwLQf2UJhtNZX8z1rK7CtTcAKexAcDxtuBZC7TQDZvTgbdePAiIT/Ox3A0IQ5/7iFFCwi/5HQuKya2ysFrGnwwh4bR1O1Dw11tegfGsXIVAQJRzXOjMZxbiJOY4FQudVd9LCIbGFJwLKRLSwJWES2sCRgEdnCkoBFZAtLAhaRLSwJWES2sCRgEdnCkoBFZAtLAv8Pcj1vBI9KFqMAAAAASUVORK5CYII=";
+const CFG={"key": "rea-documentos-planificacion-v7-alumnado", "archivo": "REA - Los documentos de la planificacion - Diapositivas (alumnado).html", "guion": "", "titulo": "REA · Los documentos de la planificación", "pdfTitulo": "REA · Los documentos de la planificación", "ocultas": [], "nopdf": [], "url": ""};
+const SL=[{"id": "portada", "h": "<div class=\"eyebrow\" data-e>Módulo 0920 · UT5 y UT8</div><h1 data-e>Los documentos de la planificación</h1><div class=\"body centro\"><div class=\"big\" data-e>Guion técnico, planta de cámara, plan de rodaje, orden de trabajo y parte de script</div><div class=\"sub\" data-e>Definición, contenido y función de cada documento en la preparación de un rodaje de ficción</div></div>"}, {"id": "indice", "h": "<div class=\"eyebrow\" data-e>Contenido</div><h1 data-e>Estructura de la presentación</h1><div class=\"body top xl\"><div class=\"pasos anchas\"><div class=\"fila am\"><b data-e>1 · Planteamiento</b><span data-e>Los documentos que intervienen en la preparación de un rodaje y el momento en que se elabora cada uno.</span></div><div class=\"fila az\"><b data-e>2 · El guion técnico</b><span data-e>Del guion literario y sus beats al guion técnico: definición, elementos, unidad, orden y destinatarios.</span></div><div class=\"fila ve\"><b data-e>3 · Guion técnico y <i>shot list</i></b><span data-e>Contenido de cada documento, comparación y utilidad.</span></div><div class=\"fila am\"><b data-e>4 · La planta de cámara</b><span data-e>Posiciones de cámara, ópticas, eje de acción y trayectorias.</span></div><div class=\"fila az\"><b data-e>5 · El plan de rodaje</b><span data-e>Orden de rodaje por emplazamientos, plan de rodaje por jornadas y orden de trabajo.</span></div><div class=\"fila ve\"><b data-e>6 · Cómo se enlazan los documentos</b><span data-e>Quién elabora cada documento y cómo se sigue un plano de uno a otro, con el guion técnico y con la <i>shot list</i>.</span></div><div class=\"fila am\"><b data-e>7 a 9 · Rodaje, normativa y aplicación</b><span data-e>Parte de script; guion rayado y guion de montaje como información complementaria; marco normativo; las plantillas del módulo.</span></div></div></div>"}, {"id": "tres", "h": "<div class=\"eyebrow\" data-e>1 · Planteamiento</div><h1 data-e>Tres documentos para preparar un rodaje</h1><div class=\"body top xl\"><div class=\"cols c3\"><div class=\"card am\"><h2 data-e>Guion técnico</h2><div class=\"k\" data-e>Qué se graba</div><div class=\"t\" data-e>Cada plano de la secuencia, numerado y descrito, en el orden en que se verá montado.</div></div><div class=\"card az\"><h2 data-e>Planta de cámara</h2><div class=\"k\" data-e>Desde dónde</div><div class=\"t\" data-e>La posición y la orientación de la cámara en cada plano, y la posición y las trayectorias de los personajes.</div></div><div class=\"card ve\"><h2 data-e>Plan de rodaje</h2><div class=\"k\" data-e>Cuándo y en qué orden</div><div class=\"t\" data-e>El orden de grabación, los horarios y los recursos necesarios en cada localización.</div></div></div><div class=\"consigna\" data-e>Los tres se elaboran antes del rodaje y dependen entre sí: la planta toma la numeración del guion técnico, y el plan de rodaje se construye a partir de ambos.</div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, págs. 8, 16 y 23. · Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, págs. 28 y 70.</div></div>"}, {"id": "mapa", "h": "<div class=\"eyebrow\" data-e>1 · Planteamiento</div><h1 data-e>Secuencia de elaboración</h1><div class=\"body top x12\"><table class=\"tabla peq\"><tr><th data-e>Documento</th><th data-e>Fase</th><th data-e>Responsable</th><th data-e>Función</th></tr><tr><td data-e>Guion literario</td><td data-e>Desarrollo</td><td data-e>Guion</td><td data-e>Acción y diálogo de cada secuencia</td></tr><tr><td data-e>Guion técnico</td><td data-e>Preproducción</td><td data-e>Dirección o realización</td><td data-e>Planos numerados, en el orden del montaje</td></tr><tr><td data-e>Planta de cámara</td><td data-e>Preproducción</td><td data-e>Dirección o realización</td><td data-e>Posiciones de cámara y trayectorias de los personajes</td></tr><tr><td data-e>Plan de rodaje y orden de trabajo</td><td data-e>Preproducción y rodaje</td><td data-e>Ayudante de dirección con producción</td><td data-e>Planos de cada jornada, horarios, citaciones y recursos</td></tr><tr><td data-e>Guion rayado y parte de script</td><td data-e>Rodaje</td><td data-e>Script</td><td data-e>Registro de la cobertura de cada plano y de las tomas válidas</td></tr><tr><td data-e>Guion de montaje</td><td data-e>Posproducción</td><td data-e>Montaje</td><td data-e>Selección y orden del material grabado</td></tr></table><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, págs. 8, 16 y 23-24. · Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, págs. 28, 70 y 71. · INCUAL, cualificación IMS220_3. · ScreenSkills, <i>Script supervisor skills</i>. · Real Decreto 1680/2011, módulo 0903.</div></div>"}, {"id": "literario", "h": "<div class=\"eyebrow\" data-e>2 · El guion técnico</div><h1 data-e>Punto de partida: el guion literario</h1><div class=\"body top x12\"><div class=\"doclab\" data-e style=\"color:var(--mut)\">Guion literario con los beats marcados · Modelo resuelto del módulo, «El disco» (16 de noviembre de 2026)</div><div class=\"gui papel litb\" data-e><span class=\"bt\">Beat 1 · Lucas intenta dejar el disco e irse; Nora lo despacha</span><span class=\"enc\">1. INT. AULA DE EDICIÓN - DÍA</span>\n\nNORA, 22, guarda una cámara en su maleta. La puerta\nse abre. LUCAS, 24, se queda en el umbral con un\ndisco duro en la mano.\n\n                    <span class=\"per\">LUCAS</span>\n          Te lo traigo. El disco.\n\n                    <span class=\"per\">NORA</span>\n                <span class=\"aco\">(sin mirarlo)</span>\n          Déjalo en la mesa.\n\n<span class=\"bt\">Beat 2 · Lucas no se va: cruza y confiesa a medias</span>Lucas cruza el aula y deja el disco junto a la\nmaleta. No se va.\n\n                    <span class=\"per\">NORA</span>\n          ¿Qué?\n\n                    <span class=\"per\">LUCAS</span>\n          Que a lo mejor no está todo.\n\nNora cierra la maleta. Lo mira por primera vez.\n\n                    <span class=\"per\">NORA</span>\n          ¿Cuánto falta?\n\n                    <span class=\"per\">LUCAS</span>\n          La entrevista. La segunda tarjeta.\n\n<span class=\"bt\">Beat 3 · Nora devuelve el disco y se va</span>Nora coge el disco, lo sopesa y se lo pone en la\nmano.\n\n                    <span class=\"per\">NORA</span>\n          Pues entonces no me lo traigas.\n\nSale. Lucas se queda con el disco en la mano.</div><div class=\"cols c2 hal\" style=\"margin-top:.55em\"><div class=\"cita\" data-e>«Guión literario: es un posterior desarrollo del tratamiento al que se han añadido los diálogos definitivos.»<span class=\"src\">Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 28.</span></div><div class=\"card az\"><h2 data-e>Lo que no contiene</h2><div class=\"k\" data-e>Decisiones de cámara</div><div class=\"t\" data-e>No indica desde dónde se mira cada momento ni cómo se fragmenta la escena. Esas decisiones corresponden al guion técnico.</div></div></div></div>"}, {"id": "beats", "h": "<div class=\"eyebrow\" data-e>2 · El guion técnico</div><h1 data-e>Los beats: apartado 1 de la plantilla</h1><div class=\"body top x12\"><div class=\"cita\" data-e>«Un beat es un intercambio de acción y reacción. Empieza otro cuando un personaje cambia de táctica, entra o sale, o aparece una información nueva.»<span class=\"src\">Plantilla del módulo, apartado 1.</span></div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Tabla de beats · Modelo resuelto del módulo, «El disco»</div><table class=\"tabla peq papel\" style=\"font-size:.5em\"><tr><th data-e>Beat</th><th data-e>De dónde a dónde</th><th data-e>Acción y reacción</th><th data-e>Qué ha cambiado al acabar</th><th data-e>Dónde están</th><th data-e>Planos que lo cuentan</th></tr><tr><td data-e>1</td><td data-e>Lucas llega · «Déjalo en la mesa»</td><td data-e>Lucas ofrece el disco desde la puerta. Nora lo despacha sin mirarlo.</td><td data-e>Lucas no se va: cruza el aula.</td><td data-e>Lucas en la puerta y Nora junto a la mesa.</td><td data-e>1.1 a 1.3</td></tr><tr><td data-e>2</td><td data-e>Lucas cruza · «La segunda tarjeta»</td><td data-e>Lucas reconoce a medias que falta material. Nora cierra la maleta y lo mira.</td><td data-e>Nora ya sabe lo que falta.</td><td data-e>Los dos junto a la mesa.</td><td data-e>1.4 a 1.9</td></tr><tr><td data-e>3</td><td data-e>Nora devuelve el disco y sale</td><td data-e>Nora le pone el disco en la mano y se va. Lucas no contesta.</td><td data-e>El disco vuelve a Lucas, que se queda solo.</td><td data-e>Nora sale. Lucas, junto a la mesa.</td><td data-e>1.10 y 1.11</td></tr></table><div class=\"consigna\" data-e>Los beats se marcan antes de escribir el guion técnico. Cada uno se cuenta con uno o varios planos: en el ejemplo, el beat 1 con los planos 1.1 a 1.3, el 2 con los 1.4 a 1.9 y el 3 con los 1.10 y 1.11.</div><div class=\"pie\" data-e><b>Fuente.</b> McKee (1997), <i>Story</i>, define el beat como un intercambio de comportamiento en acción y reacción; la edición española (<i>El guion</i>, Alba) lo traduce como <i>golpe de efecto</i>. · Modelo resuelto del módulo, «El disco», apartados 1 y 2: la columna <i>Planos que lo cuentan</i> se ha añadido a partir de su guion técnico.</div></div>"}, {"id": "definicion", "h": "<div class=\"eyebrow\" data-e>2 · El guion técnico</div><h1 data-e>Definición</h1><div class=\"body top xl\"><div class=\"cita\" data-e>«Guión técnico: descripción de los planos que componen las secuencias audiovisuales (lo hace el director o realizador) acompañado, en muchas ocasiones, del storyboard o descripción gráfica dibujada del contenido de cada plano.»<span class=\"src\">Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 28.</span></div><div class=\"cita\" data-e>«La elaboración del guion técnico es el momento de la producción de un producto audiovisual que se sitúa entre el guion y el rodaje. En España el guion técnico suele hacerlo el realizador/director. Cuando elabora el guion técnico, incorpora la segmentación de las secuencias y las escenas en planos con su numeración correlativa y toda la información técnica necesaria para planificar la grabación […].»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 8.</span></div></div>"}, {"id": "elementos", "h": "<div class=\"eyebrow\" data-e>2 · El guion técnico</div><h1 data-e>Elementos que recoge</h1><div class=\"body top xl\"><div class=\"doclab\" data-e style=\"color:var(--mut)\">Información técnica que enumera la UC3M</div><div class=\"chips\"><span class=\"chip\" data-e>Identificación del plano</span><span class=\"chip\" data-e>Sujeto u objeto encuadrado</span><span class=\"chip\" data-e>Tamaño de plano</span><span class=\"chip\" data-e>Ángulo de la toma</span><span class=\"chip\" data-e>Movimientos de cámara</span><span class=\"chip\" data-e>Ópticas</span><span class=\"chip\" data-e>Iluminación</span><span class=\"chip\" data-e>Sonidos</span><span class=\"chip\" data-e>Decorado</span><span class=\"chip\" data-e>Accesorios</span><span class=\"chip\" data-e>«etc.»</span></div><div class=\"cita\" data-e>«El guion técnico anota lo que puede verse y escucharse en pantalla […].»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 16.</span></div><div class=\"consigna\" data-e>La enumeración termina en «etc.»: la fuente describe la información que debe constar, no un formato cerrado de columnas.</div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 8.</div></div>"}, {"id": "unidad", "h": "<div class=\"eyebrow\" data-e>2 · El guion técnico</div><h1 data-e>Unidad y orden</h1><div class=\"body top xl\"><div class=\"cita\" data-e>«La unidad del guion técnico es el plano, y el orden en que se muestran es el del montaje final.»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 8.</span></div><div class=\"cols c2 hal\"><div class=\"card am\"><h2 data-e>Unidad</h2><div class=\"k\" data-e>Una fila por plano</div><div class=\"t\" data-e>Si dentro de un mismo plano se pronuncian varias frases, todas pertenecen a la misma fila. Se abre una fila nueva cuando hay un corte.</div></div><div class=\"card az\"><h2 data-e>Orden</h2><div class=\"k\" data-e>El del montaje</div><div class=\"t\" data-e>Las filas siguen el orden en que el espectador verá los planos, que no coincide necesariamente con el orden en que se graban.</div></div></div><div class=\"consigna\" data-e>Comparación con la realización multicámara en directo: allí el orden de montaje se produce durante la emisión, al elegir cámara. En ficción con una sola cámara ese orden se fija antes, por escrito, en el guion técnico.</div></div>"}, {"id": "destinatarios", "h": "<div class=\"eyebrow\" data-e>2 · El guion técnico</div><h1 data-e>A quién va dirigido</h1><div class=\"body top x12\"><div class=\"cita\" data-e>«Es un documento que se dirige a todo el equipo técnico y servirá de base para la planificación:»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 8.</span></div><table class=\"tabla peq\" style=\"font-size:.62em\"><tr><th data-e>Destinatario</th><th data-e>Texto literal</th></tr><tr><td data-e>Realizador</td><td data-e>«El realizador plasma nociones básicas o generales del estilo narrativo-expresivo.»</td></tr><tr><td data-e>Productor</td><td data-e>«El productor lo utilizará para desglosar, presupuestar, planificar y coordinar el plan de rodaje.»</td></tr><tr><td data-e>Ayudante de realización</td><td data-e>«El ayudante de realización, junto con el equipo de producción, lo utiliza para establecer el plan de rodaje.»</td></tr><tr><td data-e>Resto del equipo técnico</td><td data-e>«Todo el resto de técnicos implicados en la puesta en escena o la captación de imagen y sonido lo utilizarán para la planificación de sus respectivas tareas en la grabación.»</td></tr></table><div class=\"cita\" data-e>«A partir de ahí, cada equipo trabaja con esa información, desglosando lo necesario y llevando a cabo su propia planificación según el calendario emitido por el equipo de producción.»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 23.</span></div></div>"}, {"id": "formatos", "h": "<div class=\"eyebrow\" data-e>3 · Guion técnico y <i>shot list</i></div><h1 data-e>Guion técnico y <i>shot list</i></h1><div class=\"body top xl\"><div class=\"cols c3\"><div class=\"card az\"><h2 data-e>Guion técnico · UC3M</h2><div class=\"k\" data-e>Cuatro columnas</div><div class=\"t\" data-e>Nº · Tipo · Vídeo · Audio, con un encabezado por secuencia que indica decorado, interior o exterior y momento del día.</div></div><div class=\"card am\"><h2 data-e>Guion técnico · plantilla del módulo</h2><div class=\"k\" data-e>Ocho columnas</div><div class=\"t\" data-e>Plano · Emplazamiento · Escala · Ángulo · Movimiento · Qué se ve · Qué se oye · Duración.</div></div><div class=\"card ve\"><h2 data-e><i>Shot list</i></h2><div class=\"k\" data-e>Una fila por plano</div><div class=\"t\" data-e>Los planos que se van a rodar, con sus datos de cámara. El ejemplo de esta presentación tiene seis columnas: Secuencia · Plano · Tipo de plano y sujeto · Ángulo · Posición · Movimiento.</div></div></div><div class=\"consigna\" data-e><b>Guion técnico</b> es el nombre que dan a este documento las fuentes españolas consultadas: la UC3M y el glosario del INCUAL para la cualificación profesional de asistencia a la dirección cinematográfica. <b><i>Shot list</i></b> es el nombre que emplean las fuentes en inglés; en español se encuentra traducido como <i>lista de planos</i> o <i>lista de tomas</i>.</div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, págs. 8 y 9. · INCUAL (2015), glosario de la cualificación IMS220_3, hoja 5. · StudioBinder (2026), <i>What is a shot list?</i>. · Vimeo (s. f.), blog en español.</div></div>"}, {"id": "gtplantilla", "h": "<div class=\"eyebrow\" data-e>3 · Guion técnico y <i>shot list</i></div><h1 data-e>El guion técnico de la plantilla</h1><div class=\"body top x12\"><div class=\"doclab\" data-e style=\"color:var(--mut)\">Plantilla del módulo, apartado 2 · Modelo resuelto del módulo, «El disco»</div><table class=\"tabla peq papel\" style=\"font-size:.47em\"><tr><th data-e>Pl.</th><th data-e>Emp.</th><th data-e>Escala</th><th data-e>Ángulo</th><th data-e>Mov.</th><th data-e>Qué se ve</th><th data-e>Qué se oye</th><th data-e>Dur.</th></tr><tr><td data-e>1.1</td><td data-e>A</td><td data-e>PG</td><td data-e>Normal</td><td data-e>Fijo</td><td data-e>El aula. Nora guarda la cámara en la maleta. Se abre la puerta y Lucas se queda en el umbral, con un disco en la mano.</td><td data-e>Ambiente de aula vacía. Cremallera. Puerta.</td><td data-e>6″</td></tr><tr><td data-e>1.2</td><td data-e>B</td><td data-e>PA</td><td data-e>Normal</td><td data-e>Fijo</td><td data-e>Lucas en el umbral. Levanta un poco el disco.</td><td data-e>LUCAS: Te lo traigo. El disco.</td><td data-e>3″</td></tr><tr><td data-e>1.3</td><td data-e>C</td><td data-e>PM</td><td data-e>Normal</td><td data-e>Fijo</td><td data-e>Nora sigue con la maleta, sin mirarlo.</td><td data-e>NORA: Déjalo en la mesa.</td><td data-e>3″</td></tr><tr><td data-e>1.4</td><td data-e>A</td><td data-e>PG</td><td data-e>Normal</td><td data-e>Panorámica</td><td data-e>Lucas cruza el aula y deja el disco junto a la maleta. No se va.</td><td data-e>Pasos. El disco sobre la mesa.</td><td data-e>6″</td></tr><tr><td data-e>1.5</td><td data-e>D</td><td data-e>PD</td><td data-e>Picado</td><td data-e>Fijo</td><td data-e>El disco junto a la maleta. La mano de Lucas no termina de soltarlo.</td><td data-e>Ambiente.</td><td data-e>2″</td></tr><tr><td data-e>1.6</td><td data-e>C</td><td data-e>PM con escorzo de Lucas</td><td data-e>Normal</td><td data-e>Fijo</td><td data-e>Nora, sin levantar la vista.</td><td data-e>NORA: ¿Qué?</td><td data-e>2″</td></tr><tr><td data-e>1.7</td><td data-e>B</td><td data-e>PM con escorzo de Nora</td><td data-e>Normal</td><td data-e>Fijo</td><td data-e>Lucas busca cómo decirlo.</td><td data-e>LUCAS: Que a lo mejor no está todo.</td><td data-e>4″</td></tr><tr><td data-e>1.8</td><td data-e>C</td><td data-e>PP</td><td data-e>Normal</td><td data-e>Fijo</td><td data-e>Nora cierra la maleta y lo mira por primera vez.</td><td data-e>Cierre de la maleta. NORA: ¿Cuánto falta?</td><td data-e>4″</td></tr><tr><td data-e>1.9</td><td data-e>B</td><td data-e>PP</td><td data-e>Normal</td><td data-e>Fijo</td><td data-e>Lucas aguanta la mirada un momento y la baja.</td><td data-e>LUCAS: La entrevista. La segunda tarjeta.</td><td data-e>4″</td></tr><tr><td data-e>1.10</td><td data-e>D</td><td data-e>PD</td><td data-e>Picado</td><td data-e>Fijo</td><td data-e>Nora coge el disco, lo sopesa y lo pone en la mano de Lucas.</td><td data-e>NORA (OFF): Pues entonces no me lo traigas.</td><td data-e>4″</td></tr><tr><td data-e>1.11</td><td data-e>A</td><td data-e>PG</td><td data-e>Normal</td><td data-e>Fijo</td><td data-e>Nora sale con la maleta. Lucas se queda solo, con el disco en la mano.</td><td data-e>Pasos. Puerta. Silencio.</td><td data-e>6″</td></tr></table><div class=\"consigna\" data-e>Recoge lo que se ve y lo que se oye en cada plano, como el ejemplo de la UC3M (pág. 9). Incluye además la posición de cámara, que la UC3M (pág. 23) y el glosario del INCUAL sitúan en el guion técnico, y la duración prevista de cada plano. Once planos, 44 segundos.</div></div>"}, {"id": "shotlist", "h": "<div class=\"eyebrow\" data-e>3 · Guion técnico y <i>shot list</i></div><h1 data-e>La <i>shot list</i></h1><div class=\"body top x12\"><div class=\"cols c2 hal\"><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">La misma secuencia, en formato de <i>shot list</i></div><table class=\"tabla peq papel\" style=\"font-size:.48em\"><tr><th data-e>Sec.</th><th data-e>Plano</th><th data-e>Tipo de plano</th><th data-e>Ángulo</th><th data-e>Posición</th><th data-e>Movimiento</th></tr><tr><td data-e>1</td><td data-e>1</td><td data-e>PG</td><td data-e>Normal</td><td data-e>Diagonal</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>2</td><td data-e>PA (Lucas)</td><td data-e>Normal</td><td data-e>Frente</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>3</td><td data-e>PM (Nora)</td><td data-e>Normal</td><td data-e>Frente</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>4</td><td data-e>PG (Lucas)</td><td data-e>Normal</td><td data-e>Diagonal</td><td data-e>Panorámica</td></tr><tr><td data-e>1</td><td data-e>5</td><td data-e>PD (disco)</td><td data-e>Picado</td><td data-e>—</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>6</td><td data-e>PM (Nora)</td><td data-e>Normal</td><td data-e>Escorzo</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>7</td><td data-e>PM (Lucas)</td><td data-e>Normal</td><td data-e>Escorzo</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>8</td><td data-e>PP (Nora)</td><td data-e>Normal</td><td data-e>Frente</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>9</td><td data-e>PP (Lucas)</td><td data-e>Normal</td><td data-e>Frente</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>10</td><td data-e>PD (manos)</td><td data-e>Picado</td><td data-e>—</td><td data-e>Fijo</td></tr><tr><td data-e>1</td><td data-e>11</td><td data-e>PG</td><td data-e>Normal</td><td data-e>Diagonal</td><td data-e>Fijo</td></tr></table></div><div><div class=\"card ve\"><h2 data-e>Qué recoge</h2><div class=\"k\" data-e>Los datos de cámara</div><div class=\"t\" data-e>Tamaño de plano con el sujeto encuadrado, ángulo, posición de la cámara respecto al sujeto y movimiento.</div></div><div class=\"card az\"><h2 data-e>Dónde está el resto</h2><div class=\"k\" data-e>En los demás documentos</div><div class=\"t\" data-e>La acción y el diálogo constan en el guion literario; la posición de cámara y la óptica, en la planta; el orden de grabación, en el plan de rodaje.</div></div></div></div><div class=\"consigna\" data-e>Al indicar el sujeto en el tipo de plano, se ve a simple vista sobre quién está cada encuadre: los planos 3, 6 y 8 son de Nora, y los 2, 7 y 9, de Lucas.</div><div class=\"pie\" data-e><b>Fuente.</b> StudioBinder (2026), <i>What is a shot list?</i>: la preparan la dirección, la dirección de fotografía y el primer ayudante de dirección; puede incluir óptica, equipo y tiempo de preparación, y conviene ordenarla para rodar. La tabla es una conversión propia del modelo resuelto.</div></div>"}, {"id": "comparacion", "h": "<div class=\"eyebrow\" data-e>3 · Guion técnico y <i>shot list</i></div><h1 data-e>Dónde consta cada información</h1><div class=\"body top x12\"><table class=\"tabla peq\" style=\"font-size:.6em\"><tr><th data-e>Información</th><th data-e>Con el guion técnico de la plantilla</th><th data-e>Con la <i>shot list</i> del ejemplo</th></tr><tr><td data-e>Número e identificación de cada plano</td><td data-e>Guion técnico</td><td data-e><i>Shot list</i></td></tr><tr><td data-e>Tamaño de plano, ángulo y movimiento</td><td data-e>Guion técnico</td><td data-e><i>Shot list</i></td></tr><tr><td data-e>Sujeto encuadrado</td><td data-e>Guion técnico, en «Qué se ve»</td><td data-e><i>Shot list</i>, en el tipo de plano</td></tr><tr><td data-e>Acción y diálogo</td><td data-e>Guion técnico, en «Qué se ve» y «Qué se oye»</td><td data-e>Guion literario</td></tr><tr><td data-e>Posición de cámara</td><td data-e>Guion técnico (emplazamiento) y planta</td><td data-e>Planta de cámara</td></tr><tr><td data-e>Óptica</td><td data-e>Planta y apartado 4</td><td data-e>Planta o plan de rodaje</td></tr><tr><td data-e>Orden de grabación</td><td data-e>Apartado 4 y plan de rodaje</td><td data-e>Plan de rodaje</td></tr><tr><td data-e>Duración prevista de cada plano</td><td data-e>Guion técnico</td><td data-e>No figura por plano</td></tr></table><div class=\"consigna\" data-e>La información es la misma. La plantilla del módulo la reúne en un mismo archivo, del apartado 1 al 4, que se completa con el plan de rodaje; con la <i>shot list</i> del ejemplo se reparte entre la propia lista, el guion literario, la planta de cámara y el plan de rodaje.</div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, págs. 8 y 16, sobre la información que corresponde al guion técnico. · Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 28: el guion literario es el desarrollo del tratamiento «al que se han añadido los diálogos definitivos».</div></div>"}, {"id": "utilidad", "h": "<div class=\"eyebrow\" data-e>3 · Guion técnico y <i>shot list</i></div><h1 data-e>Utilidad de cada documento</h1><div class=\"body top x12\"><div class=\"cols c2 hal\"><div class=\"card am\"><h2 data-e>Guion técnico de la plantilla</h2><div class=\"k\" data-e>Toda la información en un documento</div><div class=\"t\" data-e>Reúne lo que se ve y lo que se oye, el emplazamiento y la duración. Cada equipo encuentra en él lo que necesita sin cruzar documentos, permite estimar la duración de la secuencia y prepara directamente el orden de grabación.</div></div><div class=\"card ve\"><h2 data-e><i>Shot list</i></h2><div class=\"k\" data-e>Los datos de cámara, a primera vista</div><div class=\"t\" data-e>Es breve, se lee con rapidez y no repite lo que ya consta en el guion literario. Resulta práctica como referencia de cámara durante la grabación, junto con el guion literario, la planta y el plan de rodaje.</div></div></div><div class=\"consigna\" data-e>Los dos documentos son válidos. Combinados con la planta de cámara y el plan de rodaje, cualquiera de los dos permite preparar y realizar un rodaje. Ninguna de las fuentes consultadas establece que uno de ellos sea obligatorio, y pueden emplearse de forma complementaria.</div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, págs. 8, 16 y 23. · StudioBinder (2026), <i>What is a shot list?</i>. La utilidad de cada documento se deduce de la información que contiene y de su relación con los demás documentos.</div></div>"}, {"id": "notacion", "h": "<div class=\"eyebrow\" data-e>3 · Guion técnico y <i>shot list</i></div><h1 data-e>Cómo se identifica un encuadre repetido</h1><div class=\"body top x12\"><table class=\"tabla peq\"><tr><th data-e>Procedimiento</th><th data-e>Ejemplo</th><th data-e>Qué indica</th></tr><tr><td data-e>Sufijo «b» en la numeración</td><td data-e>Plano 2.01b, descrito como «Igual que 2.01»</td><td data-e>Que el plano vuelve a un encuadre ya usado</td></tr><tr><td data-e>Sujeto en el tipo de plano</td><td data-e>PM (Nora)</td><td data-e>Sobre quién está el encuadre</td></tr><tr><td data-e>Columna de emplazamiento</td><td data-e>Emp. C</td><td data-e>Desde qué posición de cámara se graba</td></tr></table><div class=\"consigna\" data-e>Los tres permiten contar los encuadres distintos de una secuencia. El emplazamiento indica además que dos planos diferentes se graban desde la misma posición, como los planos 1.1 y 1.4 del ejemplo, uno fijo y otro con panorámica. Con la <i>shot list</i> del ejemplo, esa información figura en la planta de cámara.</div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 9, plano 2.01b («Igual que 2.01»), y pág. 17 («[19.3-19.2b] PM -Plano/contraplano- para marcar la separación»).</div><div class=\"pie crit\" data-e><b>Nota.</b> En la plantilla del módulo se pueden combinar el emplazamiento y el sujeto, escribiendo en la columna de escala «PM (Nora)».</div></div>"}, {"id": "planta", "h": "<div class=\"eyebrow\" data-e>4 · La planta de cámara</div><h1 data-e>La planta de cámara</h1><div class=\"body top x12\"><div class=\"cols c2 hal\"><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Planta · Modelo resuelto del módulo, «El disco»</div><div class=\"papel svgp\" data-e><svg viewBox=\"0 0 590 481\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:inherit\"><defs><marker id=\"flL\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 Z\" fill=\"#d9822b\"/></marker><marker id=\"flN\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 Z\" fill=\"#1f5fa8\"/></marker></defs><polyline points=\"26.0,173.2 26.0,22.0 563.6,22.0 563.6,458.8 26.0,458.8 26.0,257.2\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"3\" stroke-linejoin=\"miter\"/><path d=\"M26.0 173.2 A84.0 84.0 0 0 1 110.0 257.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"26.0\" y1=\"257.2\" x2=\"110.0\" y2=\"257.2\" stroke=\"#9a9a9a\" stroke-width=\"1.6\"/><text x=\"34.4\" y=\"164.8\" font-size=\"12.6\" fill=\"#555\">Puerta</text><rect x=\"315.8\" y=\"148.0\" width=\"75.6\" height=\"134.4\" fill=\"#f1ede4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text x=\"353.6\" y=\"137.5\" font-size=\"12.6\" fill=\"#555\" text-anchor=\"middle\">Mesa</text><path d=\"M496.4 400.0 L122.2 274.1 L383.7 21.6 Z\" fill=\"rgba(31,95,168,.07)\" stroke=\"rgba(31,95,168,.35)\" stroke-width=\"1\"/><path d=\"M506.5 269.8 L254.6 260.9 L288.2 143.9 Z\" fill=\"rgba(31,95,168,.07)\" stroke=\"rgba(31,95,168,.35)\" stroke-width=\"1\"/><path d=\"M200.7 269.8 L419.0 143.9 L452.6 260.9 Z\" fill=\"rgba(31,95,168,.07)\" stroke=\"rgba(31,95,168,.35)\" stroke-width=\"1\"/><path d=\"M353.6 316.0 L330.3 222.3 L376.9 222.3 Z\" fill=\"rgba(31,95,168,.07)\" stroke=\"rgba(31,95,168,.35)\" stroke-width=\"1\"/><line x1=\"76.4\" y1=\"215.2\" x2=\"429.2\" y2=\"215.2\" stroke=\"#e07b00\" stroke-width=\"2\" stroke-dasharray=\"3 5\"/><text x=\"135.2\" y=\"234.1\" font-size=\"11.8\" fill=\"#e07b00\">eje</text><path d=\"M105.8 204.7 Q177.2 169.0 244.4 202.6\" fill=\"none\" stroke=\"#d9822b\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\" marker-end=\"url(#flL)\"/><path d=\"M429.2 190.0 C416.6 118.6 395.6 93.4 341.0 93.4 L194.0 93.4 C143.6 93.4 101.6 122.8 72.2 148.0\" fill=\"none\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\" marker-end=\"url(#flN)\"/><circle cx=\"76.4\" cy=\"215.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#d9822b\" stroke-width=\"2\"/><text x=\"76.4\" y=\"215.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#d9822b\" text-anchor=\"middle\" dominant-baseline=\"central\">L</text><circle cx=\"278.0\" cy=\"215.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#d9822b\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><text x=\"278.0\" y=\"215.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#d9822b\" text-anchor=\"middle\" dominant-baseline=\"central\">L</text><circle cx=\"429.2\" cy=\"215.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#1f5fa8\" stroke-width=\"2\"/><text x=\"429.2\" y=\"215.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#1f5fa8\" text-anchor=\"middle\" dominant-baseline=\"central\">N</text><circle cx=\"496.4\" cy=\"400.0\" r=\"8.8\" fill=\"#c77a12\"/><text x=\"475.4\" y=\"385.3\" font-size=\"14.7\" font-weight=\"700\" fill=\"#8a540c\" text-anchor=\"end\">A · 24 mm</text><text x=\"475.4\" y=\"404.2\" font-size=\"12.6\" fill=\"#1b1b1b\" text-anchor=\"end\">1.1 · 1.4 · 1.11</text><circle cx=\"506.5\" cy=\"269.8\" r=\"8.8\" fill=\"#c77a12\"/><text x=\"555.2\" y=\"299.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#8a540c\" text-anchor=\"end\">B · 50 mm</text><text x=\"555.2\" y=\"318.1\" font-size=\"12.6\" fill=\"#1b1b1b\" text-anchor=\"end\">1.2 · 1.7 · 1.9</text><circle cx=\"200.7\" cy=\"269.8\" r=\"8.8\" fill=\"#c77a12\"/><text x=\"152.0\" y=\"299.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#8a540c\" text-anchor=\"start\">C · 50 mm</text><text x=\"152.0\" y=\"318.1\" font-size=\"12.6\" fill=\"#1b1b1b\" text-anchor=\"start\">1.3 · 1.6 · 1.8</text><circle cx=\"353.6\" cy=\"316.0\" r=\"8.8\" fill=\"#c77a12\"/><text x=\"353.6\" y=\"349.6\" font-size=\"14.7\" font-weight=\"700\" fill=\"#8a540c\" text-anchor=\"middle\">D · 50 mm</text><text x=\"353.6\" y=\"368.5\" font-size=\"12.6\" fill=\"#1b1b1b\" text-anchor=\"middle\">1.5 · 1.10</text></svg></div><div class=\"leyenda\" data-e>A-D: emplazamientos, con su óptica, su ángulo de visión (zona sombreada) y sus planos · N: Nora · L: Lucas, en la puerta y junto a la mesa · flechas: recorridos de los personajes · línea naranja: eje de acción. Las cuatro cámaras están al mismo lado del eje.</div></div><div><div class=\"cita\" data-e>«El guion técnico anota lo que puede verse y escucharse en pantalla, pero debe ser complementado por una indicación de dónde se coloca la cámara y hacia dónde apunta en el interior del set […], y de la posición y trayectorias de los personajes. La identificación de los planos en el guion técnico debe coincidir con el correspondiente croquis en vista cenital, lo que se denomina planta escenográfica.»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 16.</span></div><div class=\"cita\" data-e>«Es frecuente añadir la representación en planta de los espacios y las posiciones de cámara, lo que facilita la evaluación de los requerimientos de producción que precisará el registro definitivo.»<span class=\"src\">Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 28.</span></div></div></div></div>"}, {"id": "plan", "h": "<div class=\"eyebrow\" data-e>5 · El plan de rodaje</div><h1 data-e>El plan de rodaje</h1><div class=\"body top xl\"><div class=\"cita\" data-e>«El plan de rodaje es el documento que establece el orden de grabación con las indicaciones y horarios de trabajo en las distintas localizaciones. Contiene el calendario de producción […]. Es decir, confronta tiempo disponible con recursos necesarios para el rodaje.»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 23.</span></div><div class=\"cols c2 hal\"><div class=\"card am\"><h2 data-e>Quién lo elabora</h2><div class=\"k\" data-e>Producción y realización</div><div class=\"t\" data-e>El primer ayudante lo realiza «junto con el director y el jefe de producción» y fija las citaciones de los actores.</div></div><div class=\"card az\"><h2 data-e>Qué se deriva de él</h2><div class=\"k\" data-e>La orden de rodaje u orden de trabajo</div><div class=\"t\" data-e>Sobre el segundo ayudante: «Elabora la orden de rodaje a partir del plan de rodaje efectuado por el primer ayudante». El INCUAL recoge las órdenes de rodaje (UC0701_3) y las órdenes de trabajo diarias (UC0702_3), y sitúa la orden de trabajo en la víspera de cada jornada. La plantilla del módulo usa este segundo nombre.</div></div></div><div class=\"pie crit\" data-e><b>Nota.</b> En femenino, <i>la orden</i> es un mandato: en el rodaje, la hoja de instrucciones de una jornada. En masculino, <i>el orden</i> es una sucesión: el orden de rodaje del apartado 4 de la plantilla es la sucesión en que se ruedan los planos. El <i>Diccionario panhispánico de dudas</i> distingue así los dos géneros (s. v. <i>orden</i>), y el INCUAL usa el masculino cuando pide generar un orden de rodaje por secuencias óptimo (MF0701_3).</div><div class=\"pie\" data-e><b>Fuente.</b> Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 70. · Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 24: «La elaboración del plan de rodaje corresponde conjuntamente a los equipos de producción y realización». · INCUAL, cualificación IMS220_3.</div></div>"}, {"id": "volumen", "h": "<div class=\"eyebrow\" data-e>5 · El plan de rodaje</div><h1 data-e>Según el tipo y el volumen de la producción</h1><div class=\"body top x12\"><div class=\"cadena\" data-e><span>Guion técnico</span><i>→</i><span>Marcaje y desglose</span><i>→</i><span>Guion de producción</span><i>→</i><span>Plan de rodaje</span><i>→</i><span>Orden de rodaje</span></div><div class=\"cols c2 hal\"><div class=\"cita\" data-e>«En producciones de cine de ficción se trabajará sobre la base del guion técnico, en donde el realizador ha detallado y numerado todos los planos que hay que grabar para completar la película. […] En producciones de reportajes de TV y documentales, donde no es posible una planificación tan rígida, el plan de rodaje se estructura en base a las localizaciones y las escenas a grabar en cada una de ellas.»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 24.</span></div><div class=\"cita\" data-e>«Realiza el plan de rodaje junto con el director y el jefe de producción. […] Según el volumen de la producción comparte su trabajo con un segundo ayudante de realización.»<span class=\"src\">Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 70, sobre el primer ayudante.</span></div></div><div class=\"pie\" data-e><b>Fuente.</b> Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 32: el guion «se convertirá en guión de producción después de múltiples operaciones entre las que destaca la operación de marcaje, o codificación de todos los aspectos a desglosar».</div></div>"}, {"id": "criterios", "h": "<div class=\"eyebrow\" data-e>5 · El plan de rodaje</div><h1 data-e>Orden de grabación y orden de montaje</h1><div class=\"body top x12\"><div class=\"cita\" data-e>«La planificación de la grabación, establecida en el plan de rodaje, no tiene por qué coincidir con el orden natural de los planos en el relato.»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 23.</span></div><div class=\"cols c4\"><div class=\"card am\"><h2 data-e>Criterio</h2><div class=\"k\" data-e>Localización</div><div class=\"t\" data-e>Se graban seguidos los planos de una misma localización.</div></div><div class=\"card az\"><h2 data-e>Criterio</h2><div class=\"k\" data-e>Actor</div><div class=\"t\" data-e>Los de un mismo actor, aunque pertenezcan a secuencias distintas.</div></div><div class=\"card ve\"><h2 data-e>Criterio</h2><div class=\"k\" data-e>Campo de luz</div><div class=\"t\" data-e>Los planos que comparten una misma iluminación.</div></div><div class=\"card ro\"><h2 data-e>Criterio</h2><div class=\"k\" data-e>Maquinaria</div><div class=\"t\" data-e>Los que comparten la misma disposición de cámara y maquinaria.</div></div></div><div class=\"consigna\" data-e>En montaje los planos se devuelven al orden del relato. El <i>Manual del productor audiovisual</i> lo describe así: «El director de cine construye el filme plano a plano. Dirige el registro de cada imagen del guión de forma aislada en el tiempo para más tarde efectuar el montaje de forma secuencial».</div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 23: «Lógicamente se intentarán grabar de una vez todos los planos que corresponden a una misma localización y a un mismo actor aunque correspondan a distintas secuencias del guion. También se grabarán seguidos todos los planos correspondientes a un mismo campo de luz o a la misma disposición de maquinaria». · Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, págs. 69-70.</div></div>"}, {"id": "reagrupacion", "h": "<div class=\"eyebrow\" data-e>5 · El plan de rodaje</div><h1 data-e>Del orden de montaje al orden de rodaje</h1><div class=\"body top x12\"><div style=\"display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:1.3em;align-items:start\"><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Guion técnico · orden de montaje</div><table class=\"tabla peq papel\" style=\"font-size:.5em\"><tr><th data-e>Plano</th><th data-e>Emp.</th><th data-e>Escala</th></tr><tr><td data-e>1.1</td><td data-e>A</td><td data-e>PG</td></tr><tr><td data-e>1.2</td><td data-e>B</td><td data-e>PA</td></tr><tr><td data-e>1.3</td><td data-e>C</td><td data-e>PM</td></tr><tr><td data-e>1.4</td><td data-e>A</td><td data-e>PG</td></tr><tr><td data-e>1.5</td><td data-e>D</td><td data-e>PD</td></tr><tr><td data-e>1.6</td><td data-e>C</td><td data-e>PM con escorzo de Lucas</td></tr><tr><td data-e>1.7</td><td data-e>B</td><td data-e>PM con escorzo de Nora</td></tr><tr><td data-e>1.8</td><td data-e>C</td><td data-e>PP</td></tr><tr><td data-e>1.9</td><td data-e>B</td><td data-e>PP</td></tr><tr><td data-e>1.10</td><td data-e>D</td><td data-e>PD</td></tr><tr><td data-e>1.11</td><td data-e>A</td><td data-e>PG</td></tr></table></div><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Apartado 4 · orden de rodaje por emplazamientos</div><table class=\"tabla peq papel\" style=\"font-size:.5em\"><tr><th data-e>Orden</th><th data-e>Emp.</th><th data-e>Dónde está la cámara</th><th data-e>Óptica</th><th data-e>Planos que se ruedan desde ahí</th></tr><tr><td data-e>1.º</td><td data-e>A</td><td data-e>En la esquina del fondo, en diagonal hacia la puerta</td><td data-e>24 mm</td><td data-e>1.1, 1.4 y 1.11</td></tr><tr><td data-e>2.º</td><td data-e>B</td><td data-e>Detrás del hombro de Nora, hacia Lucas</td><td data-e>50 mm</td><td data-e>1.2, 1.7 y 1.9</td></tr><tr><td data-e>3.º</td><td data-e>C</td><td data-e>Detrás del hombro de Lucas, hacia Nora</td><td data-e>50 mm</td><td data-e>1.3, 1.6 y 1.8</td></tr><tr><td data-e>4.º</td><td data-e>D</td><td data-e>Junto a la mesa, en picado</td><td data-e>50 mm</td><td data-e>1.5 y 1.10</td></tr></table><div class=\"leyenda\" data-e>Recuento. Planos: 11 (máximo 18) · Emplazamientos: 4 (máximo 12) · Duración total: 44 segundos</div><div class=\"cita\" data-e>«Primero los generales, que fijan posiciones y raccord; después todo lo de cada personaje, del plano más abierto al más cerrado; los insertos, al final.»<span class=\"src\">Modelo resuelto del módulo, «El disco», apartado 4.</span></div><div class=\"consigna\" data-e>La agrupación aplica los criterios de la UC3M: cada emplazamiento comparte disposición de cámara y campo de luz, y el plano y contraplano se rueda primero desde un lado y después desde el otro.</div></div></div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 23: «se grabarán primero todas las intervenciones de uno de los interlocutores y posteriormente las del otro». En el ejemplo, los planos de Lucas (B) se ruedan antes que los de Nora (C).</div></div>"}, {"id": "planrodaje", "h": "<div class=\"eyebrow\" data-e>5 · El plan de rodaje</div><h1 data-e>El plan de rodaje de la plantilla</h1><div class=\"body top x12\"><div class=\"doclab\" data-e style=\"color:var(--mut)\">Plantilla del módulo · plan de rodaje · ejemplo con Modelo resuelto del módulo, «El disco»</div><table class=\"tabla peq papel\" style=\"font-size:.44em\"><tr><th data-e>Jornada</th><th data-e>Fecha y horario</th><th data-e>Espacio</th><th data-e>Orden</th><th data-e>Emp.</th><th data-e>Planos</th><th data-e>Intérpretes</th><th data-e>Atrezo y vestuario</th><th data-e>Observaciones</th></tr><tr><td data-e>1</td><td data-e>Viernes · 9:10-9:45</td><td data-e>Aula del centro</td><td data-e>1.º</td><td data-e>A</td><td data-e>1.1, 1.4 y 1.11</td><td data-e>Nora y Lucas</td><td data-e>Maleta, cámara y disco duro</td><td data-e>Los generales primero: fijan posiciones y raccord.</td></tr><tr><td data-e>1</td><td data-e>Viernes · 9:45-10:15</td><td data-e>Aula del centro</td><td data-e>2.º</td><td data-e>B</td><td data-e>1.2, 1.7 y 1.9</td><td data-e>Lucas; Nora, de espaldas</td><td data-e>Disco duro</td><td data-e>Del plano más abierto al más cerrado.</td></tr><tr><td data-e>1</td><td data-e>Viernes · 10:35-11:00</td><td data-e>Aula del centro</td><td data-e>3.º</td><td data-e>C</td><td data-e>1.3, 1.6 y 1.8</td><td data-e>Nora; Lucas, de espaldas</td><td data-e>Maleta abierta hasta el 1.8</td><td data-e>Antes, descanso de 10:15 a 10:35.</td></tr><tr><td data-e>2</td><td data-e>Lunes · 9:10-9:40</td><td data-e>Aula del centro</td><td data-e>4.º</td><td data-e>D</td><td data-e>1.5 y 1.10</td><td data-e>Manos de Lucas y de Nora</td><td data-e>Disco duro y maleta</td><td data-e>Mismo vestuario y atrezo que el viernes: revisar las fotos de continuidad. Queda margen para repetir planos de la jornada 1.</td></tr></table><div style=\"height:.5em\"></div><div class=\"cita\" data-e>«Una fila por emplazamiento, en el orden en que se rueda.»<span class=\"src\">Plantilla del módulo, plan de rodaje (versión en PDF).</span></div><div class=\"consigna\" data-e>Lo prepara el ayudante de dirección con producción: toma los emplazamientos en el orden del apartado 4 y les asigna jornada, horario, espacio, intérpretes y atrezo, dentro del horario de rodaje del módulo (de 9:10 a 11:00, con descanso de 10:15 a 10:35). En el ejemplo, la jornada 2 recoge los insertos y deja margen para repetir.</div><div class=\"pie\" data-e><b>Fuente.</b> <i>Manual del productor audiovisual</i>, pág. 70: el primer ayudante hace el plan con el director y el jefe de producción, y fija las citaciones. · INCUAL, IMS220_3: el plan sigue las pautas de dirección, y los planos de cada intérprete y de cada día se especifican a partir del guion técnico (UC0701_3); se ordena por días (MF0701_3). · UC3M, pág. 8.</div></div>"}, {"id": "ordentrabajo", "h": "<div class=\"eyebrow\" data-e>5 · El plan de rodaje</div><h1 data-e>La orden de trabajo</h1><div class=\"body top x12\"><div class=\"doclab\" data-e style=\"color:var(--mut)\">Plantilla del módulo · orden de trabajo de la jornada 1 · ejemplo con Modelo resuelto del módulo, «El disco»</div><table class=\"tabla peq papel\" style=\"font-size:.5em\"><tr><th data-e>Jornada</th><th data-e>Fecha</th><th data-e>Espacio y punto de encuentro</th><th data-e>Citación general</th><th data-e>Fin previsto</th><th data-e>Retira y devuelve el material</th></tr><tr><td data-e>1 de 2</td><td data-e>Viernes</td><td data-e>Aula del centro</td><td data-e>8:30, recogida del material y montaje</td><td data-e>11:30, tras copiar las tarjetas</td><td data-e>Producción</td></tr></table><div style=\"height:.4em\"></div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Planos del día, en orden de rodaje</div><table class=\"tabla peq papel\" style=\"font-size:.5em\"><tr><th data-e>Hora prevista</th><th data-e>Emp.</th><th data-e>Planos</th><th data-e>Qué se rueda</th><th data-e>Intérpretes</th><th data-e>Atrezo y notas</th></tr><tr><td data-e>9:10</td><td data-e>A</td><td data-e>1.1, 1.4 y 1.11</td><td data-e>Generales: llegada de Lucas, cruce y salida de Nora</td><td data-e>Nora y Lucas</td><td data-e>Maleta, cámara y disco duro</td></tr><tr><td data-e>9:45</td><td data-e>B</td><td data-e>1.2, 1.7 y 1.9</td><td data-e>Lucas, del plano americano al primer plano</td><td data-e>Lucas; Nora, de espaldas</td><td data-e>Disco duro</td></tr><tr><td data-e>10:15</td><td data-e>—</td><td data-e>—</td><td data-e>Descanso</td><td data-e>—</td><td data-e>—</td></tr><tr><td data-e>10:35</td><td data-e>C</td><td data-e>1.3, 1.6 y 1.8</td><td data-e>Nora, del plano medio al primer plano</td><td data-e>Nora; Lucas, de espaldas</td><td data-e>Maleta abierta hasta el 1.8</td></tr></table><div class=\"leyenda\" data-e>La plantilla incluye además una tabla de equipo e intérpretes, con la hora de citación de cada persona, lo que trae y el vestuario, y un apartado de material y avisos.</div><div class=\"cita\" data-e>«Una hoja por jornada. Se entrega la de la primera jornada con el plan de rodaje; la de la segunda, antes de rodarla. La recibe todo el equipo el día anterior.»<span class=\"src\">Plantilla del módulo, orden de trabajo.</span></div><div class=\"pie\" data-e><b>Fuente.</b> INCUAL, cualificación IMS220_3, UC0702_3: la orden de trabajo para el día siguiente se elabora con el equipo de producción y con el director, y las órdenes de trabajo diarias figuran entre los productos de la unidad; UC0701_3 incluye las hojas de citación. · Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 70: el segundo ayudante elabora la orden de rodaje a partir del plan de rodaje.</div></div>"}, {"id": "cadena", "h": "<div class=\"eyebrow\" data-e>6 · Cómo se enlazan los documentos</div><h1 data-e>Quién elabora cada documento y cuándo</h1><div class=\"body top x12\"><div class=\"cadena\" data-e><span>Guion técnico y planta</span><i>→</i><span>Orden de rodaje (apartado 4)</span><i>→</i><span>Plan de rodaje</span><i>→</i><span>Orden de trabajo</span><i>→</i><span>Parte de script</span></div><table class=\"tabla peq\" style=\"font-size:.56em\"><tr><th data-e>Documento</th><th data-e>En el módulo</th><th data-e>En la profesión</th><th data-e>Cuándo</th><th data-e>Fuente</th></tr><tr><td data-e>Orden de rodaje</td><td data-e>Dirección, en el apartado 4 del guion técnico</td><td data-e>Se fija en el plan de rodaje, que elaboran conjuntamente producción y realización; generar un orden de rodaje óptimo forma parte de la asistencia a la dirección</td><td data-e>Antes del rodaje</td><td data-e>UC3M, págs. 23 y 24; INCUAL, MF0701_3</td></tr><tr><td data-e>Plan de rodaje</td><td data-e>Ayudante de dirección, con producción</td><td data-e>Primer ayudante de dirección, con el director y el jefe de producción</td><td data-e>Antes del rodaje</td><td data-e><i>Manual</i>, pág. 70; INCUAL, UC0701_3</td></tr><tr><td data-e>Orden de trabajo</td><td data-e>Ayudante de dirección</td><td data-e>Asistencia a la dirección, con producción y con el director. El <i>Manual</i> describe la orden de rodaje que el segundo ayudante prepara a partir del plan</td><td data-e>La víspera de cada jornada</td><td data-e>INCUAL, UC0702_3; <i>Manual</i>, pág. 70</td></tr><tr><td data-e>Parte de script</td><td data-e>Montaje y script</td><td data-e>Supervisor de continuidad o script, que lleva los partes diarios del rodaje</td><td data-e>Durante el rodaje, toma a toma</td><td data-e><i>Manual</i>, pág. 71; INCUAL, UC0702_3; convenio colectivo de técnicos</td></tr></table><div class=\"consigna\" data-e>Los documentos usan la misma numeración: cada plano conserva su número del guion técnico y cada posición de cámara, su letra de emplazamiento.</div><div class=\"pie\" data-e><b>Fuente.</b> Puestos del módulo: ficha de equipo, apartado 1. · Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 16: la identificación de los planos en el guion técnico debe coincidir con la planta.</div></div>"}, {"id": "hilo1", "h": "<div class=\"eyebrow\" data-e>6 · Cómo se enlazan los documentos</div><h1 data-e>Seguir un plano: guion técnico de la plantilla</h1><div class=\"body top x12\"><div class=\"hsel\"><span>Plano</span><button type=\"button\" class=\"\" data-b=\"1.1\" onclick=\"rePl(this,'1.1',event)\">1.1</button><button type=\"button\" class=\"\" data-b=\"1.2\" onclick=\"rePl(this,'1.2',event)\">1.2</button><button type=\"button\" class=\"\" data-b=\"1.3\" onclick=\"rePl(this,'1.3',event)\">1.3</button><button type=\"button\" class=\"\" data-b=\"1.4\" onclick=\"rePl(this,'1.4',event)\">1.4</button><button type=\"button\" class=\"\" data-b=\"1.5\" onclick=\"rePl(this,'1.5',event)\">1.5</button><button type=\"button\" class=\"hon\" data-b=\"1.6\" onclick=\"rePl(this,'1.6',event)\">1.6</button><button type=\"button\" class=\"\" data-b=\"1.7\" onclick=\"rePl(this,'1.7',event)\">1.7</button><button type=\"button\" class=\"\" data-b=\"1.8\" onclick=\"rePl(this,'1.8',event)\">1.8</button><button type=\"button\" class=\"\" data-b=\"1.9\" onclick=\"rePl(this,'1.9',event)\">1.9</button><button type=\"button\" class=\"\" data-b=\"1.10\" onclick=\"rePl(this,'1.10',event)\">1.10</button><button type=\"button\" class=\"\" data-b=\"1.11\" onclick=\"rePl(this,'1.11',event)\">1.11</button></div><div style=\"display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.3em;align-items:start\"><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Planta de cámara · apartado 3</div><div class=\"papel svgp\"><svg viewBox=\"-12.6 98.7 562.8 300.3\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:inherit\"><defs><marker id=\"flLh1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 Z\" fill=\"#d9822b\"/></marker><marker id=\"flNh1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 Z\" fill=\"#1f5fa8\"/></marker></defs><polyline points=\"0.0,151.2 0.0,0.0 537.6,0.0 537.6,436.8 0.0,436.8 0.0,235.2\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"3\" stroke-linejoin=\"miter\"/><path d=\"M0.0 151.2 A84.0 84.0 0 0 1 84.0 235.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"0.0\" y1=\"235.2\" x2=\"84.0\" y2=\"235.2\" stroke=\"#9a9a9a\" stroke-width=\"1.6\"/><text x=\"8.4\" y=\"142.8\" font-size=\"12.6\" fill=\"#555\">Puerta</text><rect x=\"289.8\" y=\"126.0\" width=\"75.6\" height=\"134.4\" fill=\"#f1ede4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text x=\"327.6\" y=\"115.5\" font-size=\"12.6\" fill=\"#555\" text-anchor=\"middle\">Mesa</text><line x1=\"50.4\" y1=\"193.2\" x2=\"403.2\" y2=\"193.2\" stroke=\"#e07b00\" stroke-width=\"2\" stroke-dasharray=\"3 5\"/><text x=\"109.2\" y=\"212.1\" font-size=\"11.8\" fill=\"#e07b00\">eje</text><path d=\"M79.8 182.7 Q151.2 147.0 218.4 180.6\" fill=\"none\" stroke=\"#d9822b\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\" marker-end=\"url(#flLh1)\"/><circle cx=\"50.4\" cy=\"193.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#d9822b\" stroke-width=\"2\"/><text x=\"50.4\" y=\"193.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#d9822b\" text-anchor=\"middle\" dominant-baseline=\"central\">L</text><circle cx=\"252.0\" cy=\"193.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#d9822b\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><text x=\"252.0\" y=\"193.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#d9822b\" text-anchor=\"middle\" dominant-baseline=\"central\">L</text><circle cx=\"403.2\" cy=\"193.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#1f5fa8\" stroke-width=\"2\"/><text x=\"403.2\" y=\"193.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#1f5fa8\" text-anchor=\"middle\" dominant-baseline=\"central\">N</text><g class=\"hcam\" data-emp=\"A\"><circle cx=\"470.4\" cy=\"378.0\" r=\"15.8\"/><text x=\"470.4\" y=\"378.0\" font-size=\"15.5\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\">A</text></g><g class=\"hpn\" data-p=\"1.1\"><rect x=\"315.0\" y=\"367.5\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"334.9\" y=\"378.0\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.1</text></g><g class=\"hpn\" data-p=\"1.4\"><rect x=\"359.1\" y=\"367.5\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"379.1\" y=\"378.0\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.4</text></g><g class=\"hpn\" data-p=\"1.11\"><rect x=\"403.2\" y=\"367.5\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"423.2\" y=\"378.0\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.11</text></g><g class=\"hcam\" data-emp=\"B\"><circle cx=\"480.5\" cy=\"247.8\" r=\"15.8\"/><text x=\"480.5\" y=\"247.8\" font-size=\"15.5\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\">B</text></g><g class=\"hpn\" data-p=\"1.2\"><rect x=\"407.4\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"427.4\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.2</text></g><g class=\"hpn\" data-p=\"1.7\"><rect x=\"449.4\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"469.4\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.7</text></g><g class=\"hpn\" data-p=\"1.9\"><rect x=\"491.4\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"511.4\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.9</text></g><g class=\"hcam hil\" data-emp=\"C\"><circle cx=\"174.7\" cy=\"247.8\" r=\"15.8\"/><text x=\"174.7\" y=\"247.8\" font-size=\"15.5\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\">C</text></g><g class=\"hpn\" data-p=\"1.3\"><rect x=\"109.2\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"129.2\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.3</text></g><g class=\"hpn hil\" data-p=\"1.6\"><rect x=\"153.3\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"173.2\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.6</text></g><g class=\"hpn\" data-p=\"1.8\"><rect x=\"197.4\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"217.4\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.8</text></g><g class=\"hcam\" data-emp=\"D\"><circle cx=\"327.6\" cy=\"294.0\" r=\"15.8\"/><text x=\"327.6\" y=\"294.0\" font-size=\"15.5\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\">D</text></g><g class=\"hpn\" data-p=\"1.5\"><rect x=\"285.6\" y=\"315.0\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"305.6\" y=\"325.5\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.5</text></g><g class=\"hpn\" data-p=\"1.10\"><rect x=\"329.7\" y=\"315.0\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"349.7\" y=\"325.5\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.10</text></g></svg></div></div><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Guion técnico · apartado 2</div><table class=\"tabla peq papel htab\" style=\"font-size:.4em\"><tr><th data-e>Pl.</th><th data-e>Emp.</th><th data-e>Escala</th><th data-e>Qué se oye</th></tr><tr data-p=\"1.1\" class=\"\"><td data-e>1.1</td><td data-e>A</td><td data-e>PG</td><td data-e>Ambiente de aula vacía. Cremallera. Puerta.</td></tr><tr data-p=\"1.2\" class=\"\"><td data-e>1.2</td><td data-e>B</td><td data-e>PA</td><td data-e>LUCAS: Te lo traigo. El disco.</td></tr><tr data-p=\"1.3\" class=\"\"><td data-e>1.3</td><td data-e>C</td><td data-e>PM</td><td data-e>NORA: Déjalo en la mesa.</td></tr><tr data-p=\"1.4\" class=\"\"><td data-e>1.4</td><td data-e>A</td><td data-e>PG</td><td data-e>Pasos. El disco sobre la mesa.</td></tr><tr data-p=\"1.5\" class=\"\"><td data-e>1.5</td><td data-e>D</td><td data-e>PD</td><td data-e>Ambiente.</td></tr><tr data-p=\"1.6\" class=\"hil\"><td data-e>1.6</td><td data-e>C</td><td data-e>PM con escorzo de Lucas</td><td data-e>NORA: ¿Qué?</td></tr><tr data-p=\"1.7\" class=\"\"><td data-e>1.7</td><td data-e>B</td><td data-e>PM con escorzo de Nora</td><td data-e>LUCAS: Que a lo mejor no está todo.</td></tr><tr data-p=\"1.8\" class=\"\"><td data-e>1.8</td><td data-e>C</td><td data-e>PP</td><td data-e>Cierre de la maleta. NORA: ¿Cuánto falta?</td></tr><tr data-p=\"1.9\" class=\"\"><td data-e>1.9</td><td data-e>B</td><td data-e>PP</td><td data-e>LUCAS: La entrevista. La segunda tarjeta.</td></tr><tr data-p=\"1.10\" class=\"\"><td data-e>1.10</td><td data-e>D</td><td data-e>PD</td><td data-e>NORA (OFF): Pues entonces no me lo traigas.</td></tr><tr data-p=\"1.11\" class=\"\"><td data-e>1.11</td><td data-e>A</td><td data-e>PG</td><td data-e>Pasos. Puerta. Silencio.</td></tr></table><div style=\"height:.35em\"></div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Orden de rodaje · apartado 4</div><table class=\"tabla peq papel htab\" style=\"font-size:.4em\"><tr><th data-e>Orden</th><th data-e>Emp.</th><th data-e>Óptica</th><th data-e>Planos que se ruedan desde ahí</th></tr><tr data-emp=\"A\" class=\"\"><td data-e>1.º</td><td data-e>A</td><td data-e>24 mm</td><td data-e>1.1, 1.4 y 1.11</td></tr><tr data-emp=\"B\" class=\"\"><td data-e>2.º</td><td data-e>B</td><td data-e>50 mm</td><td data-e>1.2, 1.7 y 1.9</td></tr><tr data-emp=\"C\" class=\"hil\"><td data-e>3.º</td><td data-e>C</td><td data-e>50 mm</td><td data-e>1.3, 1.6 y 1.8</td></tr><tr data-emp=\"D\" class=\"\"><td data-e>4.º</td><td data-e>D</td><td data-e>50 mm</td><td data-e>1.5 y 1.10</td></tr></table></div></div><div class=\"consigna\" data-e>La letra del emplazamiento figura en la misma fila del guion técnico. La planta y el apartado 4 repiten esa letra y esos números, así que cada plano se localiza en los tres documentos con la misma numeración.</div></div>"}, {"id": "hilo2", "h": "<div class=\"eyebrow\" data-e>6 · Cómo se enlazan los documentos</div><h1 data-e>Seguir un plano: <i>shot list</i></h1><div class=\"body top x12\"><div class=\"hsel\"><span>Plano</span><button type=\"button\" class=\"\" data-b=\"1.1\" onclick=\"rePl(this,'1.1',event)\">1.1</button><button type=\"button\" class=\"\" data-b=\"1.2\" onclick=\"rePl(this,'1.2',event)\">1.2</button><button type=\"button\" class=\"\" data-b=\"1.3\" onclick=\"rePl(this,'1.3',event)\">1.3</button><button type=\"button\" class=\"\" data-b=\"1.4\" onclick=\"rePl(this,'1.4',event)\">1.4</button><button type=\"button\" class=\"\" data-b=\"1.5\" onclick=\"rePl(this,'1.5',event)\">1.5</button><button type=\"button\" class=\"hon\" data-b=\"1.6\" onclick=\"rePl(this,'1.6',event)\">1.6</button><button type=\"button\" class=\"\" data-b=\"1.7\" onclick=\"rePl(this,'1.7',event)\">1.7</button><button type=\"button\" class=\"\" data-b=\"1.8\" onclick=\"rePl(this,'1.8',event)\">1.8</button><button type=\"button\" class=\"\" data-b=\"1.9\" onclick=\"rePl(this,'1.9',event)\">1.9</button><button type=\"button\" class=\"\" data-b=\"1.10\" onclick=\"rePl(this,'1.10',event)\">1.10</button><button type=\"button\" class=\"\" data-b=\"1.11\" onclick=\"rePl(this,'1.11',event)\">1.11</button></div><div style=\"display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.13fr);gap:1.2em;align-items:start\"><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Planta de cámara</div><div class=\"papel svgp\"><svg viewBox=\"-12.6 98.7 562.8 300.3\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;font-family:inherit\"><defs><marker id=\"flLh2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 Z\" fill=\"#d9822b\"/></marker><marker id=\"flNh2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 Z\" fill=\"#1f5fa8\"/></marker></defs><polyline points=\"0.0,151.2 0.0,0.0 537.6,0.0 537.6,436.8 0.0,436.8 0.0,235.2\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"3\" stroke-linejoin=\"miter\"/><path d=\"M0.0 151.2 A84.0 84.0 0 0 1 84.0 235.2\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"0.0\" y1=\"235.2\" x2=\"84.0\" y2=\"235.2\" stroke=\"#9a9a9a\" stroke-width=\"1.6\"/><text x=\"8.4\" y=\"142.8\" font-size=\"12.6\" fill=\"#555\">Puerta</text><rect x=\"289.8\" y=\"126.0\" width=\"75.6\" height=\"134.4\" fill=\"#f1ede4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text x=\"327.6\" y=\"115.5\" font-size=\"12.6\" fill=\"#555\" text-anchor=\"middle\">Mesa</text><line x1=\"50.4\" y1=\"193.2\" x2=\"403.2\" y2=\"193.2\" stroke=\"#e07b00\" stroke-width=\"2\" stroke-dasharray=\"3 5\"/><text x=\"109.2\" y=\"212.1\" font-size=\"11.8\" fill=\"#e07b00\">eje</text><path d=\"M79.8 182.7 Q151.2 147.0 218.4 180.6\" fill=\"none\" stroke=\"#d9822b\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\" marker-end=\"url(#flLh2)\"/><circle cx=\"50.4\" cy=\"193.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#d9822b\" stroke-width=\"2\"/><text x=\"50.4\" y=\"193.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#d9822b\" text-anchor=\"middle\" dominant-baseline=\"central\">L</text><circle cx=\"252.0\" cy=\"193.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#d9822b\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><text x=\"252.0\" y=\"193.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#d9822b\" text-anchor=\"middle\" dominant-baseline=\"central\">L</text><circle cx=\"403.2\" cy=\"193.2\" r=\"17.9\" fill=\"#fff\" stroke=\"#1f5fa8\" stroke-width=\"2\"/><text x=\"403.2\" y=\"193.2\" font-size=\"14.7\" font-weight=\"700\" fill=\"#1f5fa8\" text-anchor=\"middle\" dominant-baseline=\"central\">N</text><g class=\"hcam\" data-emp=\"A\"><circle cx=\"470.4\" cy=\"378.0\" r=\"15.8\"/><text x=\"470.4\" y=\"378.0\" font-size=\"15.5\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\">A</text></g><g class=\"hpn\" data-p=\"1.1\"><rect x=\"315.0\" y=\"367.5\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"334.9\" y=\"378.0\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.1</text></g><g class=\"hpn\" data-p=\"1.4\"><rect x=\"359.1\" y=\"367.5\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"379.1\" y=\"378.0\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.4</text></g><g class=\"hpn\" data-p=\"1.11\"><rect x=\"403.2\" y=\"367.5\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"423.2\" y=\"378.0\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.11</text></g><g class=\"hcam\" data-emp=\"B\"><circle cx=\"480.5\" cy=\"247.8\" r=\"15.8\"/><text x=\"480.5\" y=\"247.8\" font-size=\"15.5\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\">B</text></g><g class=\"hpn\" data-p=\"1.2\"><rect x=\"407.4\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"427.4\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.2</text></g><g class=\"hpn\" data-p=\"1.7\"><rect x=\"449.4\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"469.4\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.7</text></g><g class=\"hpn\" data-p=\"1.9\"><rect x=\"491.4\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"511.4\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.9</text></g><g class=\"hcam hil\" data-emp=\"C\"><circle cx=\"174.7\" cy=\"247.8\" r=\"15.8\"/><text x=\"174.7\" y=\"247.8\" font-size=\"15.5\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\">C</text></g><g class=\"hpn\" data-p=\"1.3\"><rect x=\"109.2\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"129.2\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.3</text></g><g class=\"hpn hil\" data-p=\"1.6\"><rect x=\"153.3\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"173.2\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.6</text></g><g class=\"hpn\" data-p=\"1.8\"><rect x=\"197.4\" y=\"268.8\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"217.4\" y=\"279.3\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.8</text></g><g class=\"hcam\" data-emp=\"D\"><circle cx=\"327.6\" cy=\"294.0\" r=\"15.8\"/><text x=\"327.6\" y=\"294.0\" font-size=\"15.5\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\">D</text></g><g class=\"hpn\" data-p=\"1.5\"><rect x=\"285.6\" y=\"315.0\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"305.6\" y=\"325.5\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.5</text></g><g class=\"hpn\" data-p=\"1.10\"><rect x=\"329.7\" y=\"315.0\" width=\"39.9\" height=\"21.0\" rx=\"4\"/><text x=\"349.7\" y=\"325.5\" font-size=\"13.2\" text-anchor=\"middle\" dominant-baseline=\"central\">1.10</text></g></svg></div><div style=\"height:.35em\"></div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Plan de rodaje</div><table class=\"tabla peq papel htab\" style=\"font-size:.4em\"><tr><th data-e>Jornada</th><th data-e>Orden</th><th data-e>Emp.</th><th data-e>Planos</th><th data-e>Intérpretes</th></tr><tr data-emp=\"A\" class=\"\"><td data-e>1</td><td data-e>1.º</td><td data-e>A</td><td data-e>1.1, 1.4 y 1.11</td><td data-e>Nora y Lucas</td></tr><tr data-emp=\"B\" class=\"\"><td data-e>1</td><td data-e>2.º</td><td data-e>B</td><td data-e>1.2, 1.7 y 1.9</td><td data-e>Lucas; Nora, de espaldas</td></tr><tr data-emp=\"C\" class=\"hil\"><td data-e>1</td><td data-e>3.º</td><td data-e>C</td><td data-e>1.3, 1.6 y 1.8</td><td data-e>Nora; Lucas, de espaldas</td></tr><tr data-emp=\"D\" class=\"\"><td data-e>2</td><td data-e>4.º</td><td data-e>D</td><td data-e>1.5 y 1.10</td><td data-e>Manos de Lucas y de Nora</td></tr></table></div><div><div class=\"doclab\" data-e style=\"color:var(--mut)\"><i>Shot list</i></div><table class=\"tabla peq papel htab\" style=\"font-size:.37em\"><tr><th data-e>Plano</th><th data-e>Tipo de plano</th><th data-e>Posición</th><th data-e>Mov.</th></tr><tr data-p=\"1.1\" class=\"\"><td data-e>1.1</td><td data-e>PG</td><td data-e>Diagonal</td><td data-e>Fijo</td></tr><tr data-p=\"1.2\" class=\"\"><td data-e>1.2</td><td data-e>PA (Lucas)</td><td data-e>Frente</td><td data-e>Fijo</td></tr><tr data-p=\"1.3\" class=\"\"><td data-e>1.3</td><td data-e>PM (Nora)</td><td data-e>Frente</td><td data-e>Fijo</td></tr><tr data-p=\"1.4\" class=\"\"><td data-e>1.4</td><td data-e>PG (Lucas)</td><td data-e>Diagonal</td><td data-e>Panorámica</td></tr><tr data-p=\"1.5\" class=\"\"><td data-e>1.5</td><td data-e>PD (disco)</td><td data-e>—</td><td data-e>Fijo</td></tr><tr data-p=\"1.6\" class=\"hil\"><td data-e>1.6</td><td data-e>PM (Nora)</td><td data-e>Escorzo</td><td data-e>Fijo</td></tr><tr data-p=\"1.7\" class=\"\"><td data-e>1.7</td><td data-e>PM (Lucas)</td><td data-e>Escorzo</td><td data-e>Fijo</td></tr><tr data-p=\"1.8\" class=\"\"><td data-e>1.8</td><td data-e>PP (Nora)</td><td data-e>Frente</td><td data-e>Fijo</td></tr><tr data-p=\"1.9\" class=\"\"><td data-e>1.9</td><td data-e>PP (Lucas)</td><td data-e>Frente</td><td data-e>Fijo</td></tr><tr data-p=\"1.10\" class=\"\"><td data-e>1.10</td><td data-e>PD (manos)</td><td data-e>—</td><td data-e>Fijo</td></tr><tr data-p=\"1.11\" class=\"\"><td data-e>1.11</td><td data-e>PG</td><td data-e>Diagonal</td><td data-e>Fijo</td></tr></table><div style=\"height:.35em\"></div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Guion literario</div><div class=\"hlit\" style=\"column-count:2;column-gap:1.6em;font-size:.39em\"><div data-p=\"1.1\" class=\"\" data-e>NORA guarda la cámara. LUCAS, en el umbral, con el disco.</div><div data-p=\"1.2\" class=\"\" data-e><span class=\"hper\">LUCAS</span> Te lo traigo. El disco.</div><div data-p=\"1.3\" class=\"\" data-e><span class=\"hper\">NORA</span> Déjalo en la mesa.</div><div data-p=\"1.4\" class=\"\" data-e>Lucas cruza el aula y deja el disco junto a la maleta.</div><div data-p=\"1.5\" class=\"\" data-e>No se va.</div><div data-p=\"1.6\" class=\"hil\" data-e><span class=\"hper\">NORA</span> ¿Qué?</div><div data-p=\"1.7\" class=\"\" data-e><span class=\"hper\">LUCAS</span> Que a lo mejor no está todo.</div><div data-p=\"1.8\" class=\"\" data-e>Nora cierra la maleta y lo mira. <span class=\"hper\">NORA</span> ¿Cuánto falta?</div><div data-p=\"1.9\" class=\"\" data-e><span class=\"hper\">LUCAS</span> La entrevista. La segunda tarjeta.</div><div data-p=\"1.10\" class=\"\" data-e>Nora le pone el disco en la mano. <span class=\"hper\">NORA</span> Pues entonces no me lo traigas.</div><div data-p=\"1.11\" class=\"\" data-e>Sale. Lucas se queda con el disco en la mano.</div></div></div></div><div class=\"consigna\" data-e>La <i>shot list</i> no indica el emplazamiento: cada plano se localiza en la planta y en el plan de rodaje.</div></div>"}, {"id": "cuantos", "h": "<div class=\"eyebrow\" data-e>6 · Cómo se enlazan los documentos</div><h1 data-e>Cuántos planos se graban desde cada posición</h1><div class=\"body top x12\"><div class=\"doclab\" data-e style=\"color:var(--mut)\">Modelo resuelto del módulo, «El disco»: once planos, cuatro emplazamientos</div><div class=\"chips\"><span class=\"chip\" data-e>A · 3 planos</span><span class=\"chip\" data-e>B · 3 planos</span><span class=\"chip\" data-e>C · 3 planos</span><span class=\"chip\" data-e>D · 2 planos</span></div><div class=\"cols c2 hal\"><div class=\"card am\"><h2 data-e>Plantilla del módulo</h2><div class=\"k\" data-e>En el guion técnico y en el plan de rodaje</div><div class=\"t\" data-e>Apartado 2: «Emp.: letra del emplazamiento en la planta». Apartado 3: «Cada cámara, con su letra, su óptica y los planos que salen de ella». Apartado 4: columna «Planos que se ruedan desde ahí», con el recuento de planos y emplazamientos. El plan de rodaje repite en cada fila el emplazamiento y sus planos.</div></div><div class=\"card ve\"><h2 data-e><i>Shot list</i></h2><div class=\"k\" data-e>En la planta y en el plan de rodaje</div><div class=\"t\" data-e>La <i>shot list</i> del ejemplo identifica los encuadres y el sujeto de cada uno. La planta asigna cada plano a una cámara y el plan de rodaje los agrupa por emplazamiento.</div></div></div><div class=\"consigna\" data-e>Los dos sistemas permiten saber cuántos planos se graban desde cada posición y preparar con ello el orden de rodaje. En ambos la condición es la misma: que el guion técnico o la <i>shot list</i>, la planta y el plan de rodaje compartan la numeración.</div><div class=\"pie\" data-e><b>Fuente.</b> Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 16: «La identificación de los planos en el guion técnico debe coincidir con el correspondiente croquis en vista cenital, lo que se denomina planta escenográfica». · Plantillas del módulo: guion técnico, apartados 2, 3 y 4; plan de rodaje.</div></div>"}, {"id": "script", "h": "<div class=\"eyebrow\" data-e>7 · Rodaje y montaje</div><h1 data-e>El parte de script</h1><div class=\"body top x12\"><div class=\"doclab\" data-e style=\"color:var(--mut)\">Plantilla del módulo · parte de script · Modelo resuelto del módulo, «El disco», jornada 1, emplazamiento C</div><table class=\"tabla peq papel\" style=\"font-size:.42em\"><tr><th data-e>Plano</th><th data-e>Toma</th><th data-e>Emp.</th><th data-e>Óptica</th><th data-e>Duración</th><th data-e>B / M / R</th><th data-e>Observaciones de imagen y sonido</th><th data-e>Continuidad: vestuario, atrezo, posiciones y manos</th><th data-e>Clip o tarjeta</th></tr><tr><td data-e>1.6</td><td data-e>1</td><td data-e>C</td><td data-e>50 mm</td><td data-e>9 s</td><td data-e>M</td><td data-e>Se oye a alguien en el pasillo durante la réplica.</td><td data-e>Maleta abierta; el disco, junto a la maleta.</td><td data-e>T1 · 015</td></tr><tr><td data-e>1.6</td><td data-e>2</td><td data-e>C</td><td data-e>50 mm</td><td data-e>11 s</td><td data-e>M</td><td data-e>Nora levanta la vista antes de tiempo.</td><td data-e>Igual que en la toma 1.</td><td data-e>T1 · 016</td></tr><tr><td data-e>1.6</td><td data-e>3</td><td data-e>C</td><td data-e>50 mm</td><td data-e>10 s</td><td data-e>B</td><td data-e>—</td><td data-e>Igual que en la toma 1.</td><td data-e>T1 · 017</td></tr><tr><td data-e>1.8</td><td data-e>1</td><td data-e>C</td><td data-e>50 mm</td><td data-e>14 s</td><td data-e>B</td><td data-e>—</td><td data-e>Cierra la maleta con la mano derecha y lo mira al acabar.</td><td data-e>T1 · 018</td></tr><tr><td data-e>1.8</td><td data-e>2</td><td data-e>C</td><td data-e>50 mm</td><td data-e>13 s</td><td data-e>R</td><td data-e>Válida. La cremallera suena menos que en la 1.</td><td data-e>Igual que en la toma 1.</td><td data-e>T1 · 019</td></tr></table><div class=\"cols c2 hal\" style=\"margin-top:.6em\"><div><div class=\"card ro\"><h2 data-e>Supervisor de continuidad o script</h2><div class=\"k\" data-e>En el módulo, el puesto de montaje y script</div><div class=\"t\" data-e>El <i>Manual</i> resume su cometido principal en «dar continuidad a la acción y a los diálogos» y le atribuye los partes diarios del rodaje, con los planos rodados y el número y la duración de las tomas (pág. 71). Según ScreenSkills, en el set representa al montaje y registra las tomas preferidas de cada plano.</div></div></div><div><div class=\"consigna\" data-e>B: buena. M: mala, con el motivo. R: reserva. Al acabar cada emplazamiento se hace una foto de continuidad, y al acabar la jornada se graban treinta segundos de ambiente del espacio. En el módulo lleva el parte la misma persona que después monta.</div></div></div><div class=\"pie\" data-e><b>Fuente.</b> INCUAL, cualificación IMS220_3, UC0702_3: partes de continuidad. · Convenio colectivo de la industria de producción audiovisual (técnicos): categoría de supervisor de continuidad/script, junto a las de primer y segundo ayudante de dirección. · ScreenSkills, <i>Script supervisor skills</i>. · Martínez Abadía y Fernández Díez (2010), <i>Manual del productor audiovisual</i>, Editorial UOC, pág. 71. · Plantilla del parte de script y ficha de equipo del módulo.</div></div>"}, {"id": "rayado", "h": "<div class=\"eyebrow\" data-e>7 · Rodaje y montaje · información complementaria</div><h1 data-e>El guion rayado (<i>lined script</i>)</h1><div class=\"body top x12\"><div style=\"display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:1.5em;align-items:start\"><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Guion rayado · Modelo resuelto del módulo, «El disco»</div><div class=\"papel svgp\" data-e><svg viewBox=\"0 0 540 305\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;height:auto;display:block;font-family:inherit\"><rect x=\"0.5\" y=\"0.5\" width=\"539\" height=\"302.0\" fill=\"#fff\" stroke=\"none\"/><path d=\"M0.5 0.5 V302.0 H539.5 V0.5\" fill=\"none\" stroke=\"#cfcfcf\"/><line x1=\"0.5\" y1=\"0.5\" x2=\"539.5\" y2=\"0.5\" stroke=\"#cfcfcf\" stroke-dasharray=\"4 4\"/><text x=\"80.0\" y=\"40.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" fill=\"#1b1b1b\">Lucas cruza el aula y deja el disco junto a la</text><text x=\"80.0\" y=\"56.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" fill=\"#1b1b1b\">maleta. No se va.</text><text x=\"212.0\" y=\"88.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" font-weight=\"700\" fill=\"#2d5570\">NORA</text><text x=\"146.0\" y=\"104.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" fill=\"#1b1b1b\">¿Qué?</text><text x=\"212.0\" y=\"136.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" font-weight=\"700\" fill=\"#2d5570\">LUCAS</text><text x=\"146.0\" y=\"152.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" fill=\"#1b1b1b\">Que a lo mejor no está todo.</text><text x=\"80.0\" y=\"184.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" fill=\"#1b1b1b\">Nora cierra la maleta. Lo mira por primera vez.</text><text x=\"212.0\" y=\"216.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" font-weight=\"700\" fill=\"#2d5570\">NORA</text><text x=\"146.0\" y=\"232.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" fill=\"#1b1b1b\">¿Cuánto falta?</text><text x=\"212.0\" y=\"264.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" font-weight=\"700\" fill=\"#2d5570\">LUCAS</text><text x=\"146.0\" y=\"280.0\" font-size=\"11\" font-family=\"Courier New,Courier,monospace\" fill=\"#1b1b1b\">La entrevista. La segunda tarjeta.</text><line x1=\"44.0\" y1=\"30.0\" x2=\"44.0\" y2=\"60.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"34.0\" y1=\"30.0\" x2=\"54.0\" y2=\"30.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"34.0\" y1=\"60.0\" x2=\"54.0\" y2=\"60.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><text x=\"44.0\" y=\"16.0\" font-size=\"10\" font-weight=\"700\" fill=\"#b5523b\" text-anchor=\"middle\" stroke=\"#fff\" stroke-width=\"3\" paint-order=\"stroke\">1.4 PG</text><text x=\"33.0\" y=\"27.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">1</text><text x=\"44.0\" y=\"27.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">2</text><text x=\"55.0\" y=\"27.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">3</text><circle cx=\"55.0\" cy=\"23.7\" r=\"5.6\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.2\"/><line x1=\"494.0\" y1=\"46.0\" x2=\"494.0\" y2=\"60.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"484.0\" y1=\"46.0\" x2=\"504.0\" y2=\"46.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"484.0\" y1=\"60.0\" x2=\"504.0\" y2=\"60.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><text x=\"494.0\" y=\"32.0\" font-size=\"10\" font-weight=\"700\" fill=\"#b5523b\" text-anchor=\"middle\" stroke=\"#fff\" stroke-width=\"3\" paint-order=\"stroke\">1.5 PD disco</text><text x=\"494.0\" y=\"43.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">1</text><circle cx=\"494.0\" cy=\"39.7\" r=\"5.6\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.2\"/><line x1=\"428.0\" y1=\"78.0\" x2=\"428.0\" y2=\"108.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"418.0\" y1=\"78.0\" x2=\"438.0\" y2=\"78.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"418.0\" y1=\"108.0\" x2=\"438.0\" y2=\"108.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><text x=\"428.0\" y=\"64.0\" font-size=\"10\" font-weight=\"700\" fill=\"#b5523b\" text-anchor=\"middle\" stroke=\"#fff\" stroke-width=\"3\" paint-order=\"stroke\">1.6 PM Nora</text><text x=\"417.0\" y=\"75.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">1</text><text x=\"428.0\" y=\"75.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">2</text><text x=\"439.0\" y=\"75.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">3</text><circle cx=\"439.0\" cy=\"71.7\" r=\"5.6\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.2\"/><line x1=\"494.0\" y1=\"126.0\" x2=\"494.0\" y2=\"156.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"484.0\" y1=\"126.0\" x2=\"504.0\" y2=\"126.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"484.0\" y1=\"156.0\" x2=\"504.0\" y2=\"156.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><text x=\"494.0\" y=\"112.0\" font-size=\"10\" font-weight=\"700\" fill=\"#b5523b\" text-anchor=\"middle\" stroke=\"#fff\" stroke-width=\"3\" paint-order=\"stroke\">1.7 PM Lucas</text><text x=\"488.5\" y=\"123.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">1</text><text x=\"499.5\" y=\"123.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">2</text><circle cx=\"499.5\" cy=\"119.7\" r=\"5.6\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.2\"/><line x1=\"44.0\" y1=\"174.0\" x2=\"44.0\" y2=\"254.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><path d=\"M44.0 254.0 Q50.0 256.5 44.0 259.0 Q38.0 261.5 44.0 264.0 Q50.0 266.5 44.0 269.0 Q38.0 271.5 44.0 274.0 Q50.0 276.5 44.0 279.0 Q38.0 281.5 44.0 284.0\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.6\"/><line x1=\"34.0\" y1=\"174.0\" x2=\"54.0\" y2=\"174.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"34.0\" y1=\"284.0\" x2=\"54.0\" y2=\"284.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><text x=\"44.0\" y=\"160.0\" font-size=\"10\" font-weight=\"700\" fill=\"#b5523b\" text-anchor=\"middle\" stroke=\"#fff\" stroke-width=\"3\" paint-order=\"stroke\">1.8 PP Nora</text><text x=\"38.5\" y=\"171.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">1</text><circle cx=\"38.5\" cy=\"167.7\" r=\"5.6\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.2\"/><text x=\"49.5\" y=\"171.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">2</text><path d=\"M428.0 206.0 Q434.0 208.5 428.0 211.0 Q422.0 213.5 428.0 216.0 Q434.0 218.5 428.0 221.0 Q422.0 223.5 428.0 226.0 Q434.0 228.5 428.0 231.0 Q422.0 233.5 428.0 236.0 Q434.0 238.5 428.0 241.0 Q422.0 243.5 428.0 246.0 Q434.0 248.5 428.0 251.0 L428.0 254.0\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.6\"/><line x1=\"428.0\" y1=\"254.0\" x2=\"428.0\" y2=\"293.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"418.0\" y1=\"206.0\" x2=\"438.0\" y2=\"206.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><path d=\"M423.0 293.0 L433.0 293.0 L428.0 301.0 Z\" fill=\"#b5523b\"/><text x=\"428.0\" y=\"192.0\" font-size=\"10\" font-weight=\"700\" fill=\"#b5523b\" text-anchor=\"middle\" stroke=\"#fff\" stroke-width=\"3\" paint-order=\"stroke\">1.9 PP Lucas</text><text x=\"422.5\" y=\"203.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">1</text><text x=\"433.5\" y=\"203.0\" font-size=\"9.5\" fill=\"#b5523b\" text-anchor=\"middle\">2</text><circle cx=\"433.5\" cy=\"199.7\" r=\"5.6\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.2\"/></svg></div><div class=\"leyenda\" data-e>Fragmento del final de una página, del plano 1.4 al 1.9. En el plano 1.8, un primer plano de Nora, la línea es recta mientras ella actúa y habla, y ondulada mientras responde Lucas, fuera de cuadro. En el 1.9, sobre Lucas, ocurre lo contrario, y el plano sigue en la página siguiente.</div></div><div><div class=\"doclab\" data-e style=\"color:var(--mut)\">Cómo se lee</div><div class=\"rleg\"><div class=\"ri\"><svg viewBox=\"0 0 44 32\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0.5\" y=\"0.5\" width=\"43\" height=\"31\" rx=\"3\" fill=\"#fff\" stroke=\"#cfcfcf\"/><text x=\"22\" y=\"10.5\" font-size=\"8.5\" font-weight=\"700\" fill=\"#b5523b\" text-anchor=\"middle\">1.8</text><text x=\"17\" y=\"20\" font-size=\"7.5\" fill=\"#b5523b\" text-anchor=\"middle\">1</text><text x=\"27\" y=\"20\" font-size=\"7.5\" fill=\"#b5523b\" text-anchor=\"middle\">2</text><circle cx=\"17\" cy=\"17.4\" r=\"4.6\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1\"/><line x1=\"14\" y1=\"24.5\" x2=\"30\" y2=\"24.5\" stroke=\"#b5523b\" stroke-width=\"1.6\"/><line x1=\"22\" y1=\"24.5\" x2=\"22\" y2=\"31\" stroke=\"#b5523b\" stroke-width=\"1.6\"/></svg><div class=\"rt\" data-e><b>Etiqueta.</b> Número del plano, el mismo de la claqueta, con la escala y el sujeto. Debajo, las tomas; la elegida va rodeada.</div></div><div class=\"ri\"><svg viewBox=\"0 0 44 32\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0.5\" y=\"0.5\" width=\"43\" height=\"31\" rx=\"3\" fill=\"#fff\" stroke=\"#cfcfcf\"/><line x1=\"22.0\" y1=\"4.0\" x2=\"22.0\" y2=\"28.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/></svg><div class=\"rt\" data-e><b>Línea recta.</b> El personaje que habla está en cuadro.</div></div><div class=\"ri\"><svg viewBox=\"0 0 44 32\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0.5\" y=\"0.5\" width=\"43\" height=\"31\" rx=\"3\" fill=\"#fff\" stroke=\"#cfcfcf\"/><path d=\"M22.0 4.0 Q28.0 6.5 22.0 9.0 Q16.0 11.5 22.0 14.0 Q28.0 16.5 22.0 19.0 Q16.0 21.5 22.0 24.0 L22.0 28.0\" fill=\"none\" stroke=\"#b5523b\" stroke-width=\"1.6\"/></svg><div class=\"rt\" data-e><b>Línea ondulada.</b> Habla un personaje que está fuera de cuadro.</div></div><div class=\"ri\"><svg viewBox=\"0 0 44 32\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0.5\" y=\"0.5\" width=\"43\" height=\"31\" rx=\"3\" fill=\"#fff\" stroke=\"#cfcfcf\"/><line x1=\"22.0\" y1=\"4.0\" x2=\"22.0\" y2=\"24.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><line x1=\"14\" y1=\"24\" x2=\"30\" y2=\"24\" stroke=\"#b5523b\" stroke-width=\"1.8\"/></svg><div class=\"rt\" data-e><b>Final.</b> La línea acaba donde acaba el plano.</div></div><div class=\"ri\"><svg viewBox=\"0 0 44 32\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0.5\" y=\"0.5\" width=\"43\" height=\"31\" rx=\"3\" fill=\"#fff\" stroke=\"#cfcfcf\"/><line x1=\"22.0\" y1=\"4.0\" x2=\"22.0\" y2=\"21.0\" stroke=\"#b5523b\" stroke-width=\"1.8\"/><path d=\"M17.0 21.0 L27.0 21.0 L22.0 29.0 Z\" fill=\"#b5523b\"/></svg><div class=\"rt\" data-e><b>Flecha.</b> El plano continúa en la página siguiente.</div></div></div><div class=\"leyenda\" data-e>Los detalles de la etiqueta varían de una script a otra, y también las marcas: Dellario (2024) señala el diálogo fuera de cuadro con trazos oblicuos en lugar de una línea ondulada.</div><div class=\"pie\" data-e><b>Fuente.</b> Kench (2022), StudioBinder: una línea por plano registrado, línea ondulada para el diálogo fuera de cuadro y contenido de la etiqueta. · Stares (2026), Celtx: toma preferida rodeada en la etiqueta. · LinkedIn Learning (s. f.), <i>DIY Filmmaking Tips Weekly</i>: flecha de continuación. · Dellario (2024), StudioBinder.</div></div></div></div>"}, {"id": "rayado2", "h": "<div class=\"eyebrow\" data-e>7 · Rodaje y montaje · información complementaria</div><h1 data-e>El guion rayado en el rodaje y en el montaje</h1><div class=\"body top x12\"><div class=\"cita\" data-e>«the script supervisor is responsible for lining a script as takes are recorded»<span class=\"trad\">Traducción propia: «la script es la responsable de rayar el guion a medida que se registran las tomas»</span><span class=\"src\">Kench (2022), StudioBinder.</span></div><table class=\"tabla peq\" style=\"font-size:.6em\"><tr><th data-e>Fase</th><th data-e>Quién</th><th data-e>Para qué</th></tr><tr><td data-e>Rodaje</td><td data-e>Script</td><td data-e>Traza una línea por cada plano registrado y anota las tomas, a la vez que vigila la continuidad. Así comprueba en el set que cada parte de la escena tiene cobertura.</td></tr><tr><td data-e>Posproducción</td><td data-e>Montaje</td><td data-e>Localiza qué planos cubren cada réplica o acción y cuáles son las tomas elegidas.</td></tr><tr><td data-e>Preproducción</td><td data-e>Dirección</td><td data-e>Puede rayar el guion antes del rodaje para prever la cobertura de cada parte de la escena.</td></tr></table><div class=\"consigna\" data-e><b>Rayado previo.</b> Kench (2022) considera que rayar el guion en preproducción puede ser de gran ayuda para quien empieza y en producciones independientes de bajo presupuesto, y añade que ese rayado previo apenas se usa en el ámbito profesional. La observación se refiere solo al rayado anterior al rodaje. El guion rayado de la script figura entre las notas que se llevan a diario en el rodaje, junto con la página enfrentada (<i>facing page</i>), el registro para montaje y el informe diario (Cybulski, 2014).</div><div class=\"pie\" data-e><b>Fuente.</b> Kench (2022), StudioBinder: responsabilidad de la script en el set, finalidad del rayado, uso en montaje y rayado en preproducción. · Cybulski (2014), <i>Beyond continuity</i>, cap. 5.</div></div>"}, {"id": "montaje", "h": "<div class=\"eyebrow\" data-e>7 · Rodaje y montaje · información complementaria</div><h1 data-e>El guion de montaje</h1><div class=\"body top xl\"><div class=\"cita\" data-e>«Se ha elaborado un guion de montaje para la planificación del montaje y/o postproducción, teniendo en cuenta el guion técnico y la evaluación de las tomas de imagen grabadas.»<span class=\"src\">Real Decreto 1680/2011, módulo 0903, RA5, criterio e). BOE núm. 302, de 16 de diciembre de 2011, pág. 137667.</span></div><div class=\"cita\" data-e>«En las ocasiones en los que se elabora más el documento, se pueden añadir columnas para incluir el número de cada corte (que correspondería al de cada fila), el número de cinta, el código de tiempos de inicio del material original y la duración, constituyendo ya lo que podría denominarse un guion de montaje.»<span class=\"src\">Benítez, Rodríguez Ortega y Utray (2013), <i>Guion técnico y planificación de la realización</i>, UC3M, pág. 6.</span></div><div class=\"consigna\" data-e>El guion de montaje se elabora a partir del guion técnico y del material ya grabado. Se distingue de él por el momento en que se hace y por los datos de registro que incorpora.</div><div class=\"pie\" data-e><b>Fuente.</b> INCUAL, cualificación IMS220_3, UC0702_3: el guion de montaje figura entre la información que maneja la asistencia a la dirección en el rodaje y la posproducción.</div></div>"}, {"id": "normativa", "h": "<div class=\"eyebrow\" data-e>8 · Marco normativo</div><h1 data-e>Marco normativo</h1><div class=\"body top x12\"><table class=\"tabla peq\" style=\"font-size:.58em\"><tr><th data-e>Norma</th><th data-e>Texto literal</th><th data-e>Referencia</th></tr><tr><td data-e>RD 1681/2011 · módulo 0920, contenidos</td><td data-e>«Proceso de transformación del guión literario a guión técnico: la planificación.»</td><td data-e>BOE núm. 302, pág. 137768</td></tr><tr><td data-e>RD 1681/2011 · RA5, criterio e)</td><td data-e>«Se ha realizado el proceso de transformación de una secuencia dramática, extraída parcialmente de un guión literario, a estructura propia de guión técnico y a storyboard.»</td><td data-e>BOE núm. 302, pág. 137766</td></tr><tr><td data-e>RD 1681/2011 · RA6, criterio f)</td><td data-e>«Se ha desarrollado el proceso completo de adaptación de una secuencia dramática de un libreto a guión técnico.»</td><td data-e>BOE núm. 302, pág. 137766</td></tr><tr><td data-e>RD 1680/2011 · módulo 0903, RA5, criterio e)</td><td data-e>«Se ha elaborado un guion de montaje […] teniendo en cuenta el guion técnico y la evaluación de las tomas de imagen grabadas.»</td><td data-e>BOE núm. 302, pág. 137667</td></tr><tr><td data-e>Decreto 100/2012 · módulo 05 (0920)</td><td data-e>«Contenidos (duración 205 horas)». «Tipos y formatos de guiones audiovisuales: producciones de ficción, reportajes y documentales, producciones multimedia y videojuegos.»</td><td data-e>BOCM núm. 214, pág. 155</td></tr></table><div class=\"consigna\" data-e>La norma del título sitúa el guion técnico en la planificación, antes del rodaje. La del ciclo de Realización sitúa el guion de montaje después, a partir del guion técnico y de las tomas grabadas.</div></div>"}, {"id": "plantilla", "h": "<div class=\"eyebrow\" data-e>9 · Aplicación en el módulo</div><h1 data-e>Las plantillas del módulo</h1><div class=\"body top x12\"><table class=\"tabla peq\" style=\"font-size:.52em\"><tr><th data-e>Plantilla</th><th data-e>Qué contiene</th><th data-e>Puesto que responde</th><th data-e>Documento profesional y fuente</th></tr><tr><td data-e>Guion técnico</td><td data-e>Beats, guion técnico, planta de cámara y orden de rodaje por emplazamientos, con el recuento</td><td data-e>Dirección</td><td data-e>Guion técnico y planta: UC3M, págs. 8, 16 y 23; INCUAL, glosario de la cualificación IMS220_3</td></tr><tr><td data-e>Plan de rodaje y orden de trabajo</td><td data-e>Los planos de cada jornada, con horario, espacio, intérpretes y atrezo; la hoja de cada jornada, con citaciones, planos del día y material</td><td data-e>Ayudante de dirección</td><td data-e>Plan de rodaje, órdenes de rodaje y órdenes de trabajo diarias: INCUAL, cualificación IMS220_3; <i>Manual</i>, pág. 70</td></tr><tr><td data-e>Parte de script</td><td data-e>Cada toma, con su emplazamiento, óptica, duración, valoración, continuidad y clip</td><td data-e>Montaje y script</td><td data-e>Partes de continuidad: INCUAL, cualificación IMS220_3; partes diarios de la script: <i>Manual</i>, pág. 71; categoría del convenio colectivo de técnicos</td></tr><tr><td data-e>Ficha de equipo</td><td data-e>La historia elegida, los puestos con su denominación profesional y los intérpretes</td><td data-e>Todo el equipo</td><td data-e>Denominaciones de los puestos: Catálogo Nacional de Cualificaciones Profesionales y convenio colectivo de técnicos</td></tr></table><div class=\"consigna\" data-e>Las plantillas del plan de rodaje y del parte de script se definen en su pie como modelos de aula de documentos profesionales. Las del guion técnico, el plan de rodaje y orden de trabajo y el parte de script conservan el nombre y la función del documento profesional, con los campos que necesita un rodaje de dos jornadas en espacios del centro; la ficha de equipo usa las denominaciones profesionales de los puestos. El guion rayado y el guion de montaje no tienen plantilla en esta práctica y se incluyen como información complementaria.</div><div class=\"pie\" data-e><b>Fuente.</b> Plantillas del módulo (16 de noviembre de 2026): pies del plan de rodaje y orden de trabajo y del parte de script; ficha de equipo, apartado 1 y nota sobre las denominaciones profesionales.</div></div>"}, {"id": "conclusiones", "h": "<div class=\"eyebrow\" data-e>Conclusiones</div><h1 data-e>Conclusiones</h1><div class=\"body top xl\"><ul style=\"font-size:.86em;line-height:1.5\"><li data-e>La preparación de un rodaje de ficción parte del guion técnico y de la planta de cámara. De ellos salen el orden de rodaje, el plan de rodaje y la orden de trabajo de cada jornada.</li><li data-e>El guion técnico describe cada plano en el orden del montaje. Las fuentes describen la información que debe recoger, no un formato obligatorio.</li><li data-e>Las fuentes en inglés preparan los planos con la <i>shot list</i>. Junto con el guion literario, la planta y el plan de rodaje, permite preparar el mismo rodaje que el guion técnico.</li><li data-e>El orden de rodaje agrupa los planos por emplazamiento, campo de luz, actor y localización. En la plantilla del módulo ocupa el apartado 4.</li><li data-e>El plan de rodaje reparte esos planos en jornadas, y la orden de trabajo da al equipo las instrucciones de cada jornada. Los dos documentos figuran en la cualificación profesional de asistencia a la dirección cinematográfica (INCUAL, IMS220_3).</li><li data-e>En el rodaje, el parte de script registra cada toma y su continuidad. El guion rayado y el guion de montaje completan la documentación del rodaje y del montaje.</li><li data-e>Todos los documentos comparten la numeración de los planos y la letra de los emplazamientos.</li></ul></div>"}, {"id": "referencias", "h": "<div class=\"eyebrow\" data-e>Referencias</div><h1 data-e>Normativa</h1><div class=\"body top x12\"><div class=\"refs\" data-e><p>Real Decreto 1680/2011, de 18 de noviembre, por el que se establece el título de Técnico Superior en Realización de proyectos audiovisuales y espectáculos y se fijan sus enseñanzas mínimas. <i>Boletín Oficial del Estado</i>, núm. 302, de 16 de diciembre de 2011, págs. 137646-137723.</p><p>Real Decreto 1681/2011, de 18 de noviembre, por el que se establece el título de Técnico Superior en Producción de audiovisuales y espectáculos y se fijan sus enseñanzas mínimas. <i>Boletín Oficial del Estado</i>, núm. 302, de 16 de diciembre de 2011, págs. 137724-137797.</p><p>Decreto 100/2012, de 30 de agosto, del Consejo de Gobierno, por el que se establece para la Comunidad de Madrid el plan de estudios del ciclo formativo de grado superior correspondiente al título de Técnico Superior en Producción de Audiovisuales y Espectáculos. <i>Boletín Oficial de la Comunidad de Madrid</i>, núm. 214, de 7 de septiembre de 2012, págs. 141-173.</p><p>Orden PRE/1612/2015, de 23 de julio, por la que se actualizan cinco cualificaciones profesionales de la familia profesional Imagen y Sonido […]. <i>Boletín Oficial del Estado</i>, núm. 184, de 3 de agosto de 2015 (BOE-A-2015-8711).</p><p>Resolución de 14 de julio de 2009, de la Dirección General de Trabajo, por la que se registra y publica el II Convenio colectivo de la industria de la producción audiovisual (Técnicos). <i>Boletín Oficial del Estado</i>, núm. 185, de 1 de agosto de 2009, págs. 65850-65883.</p></div></div>"}, {"id": "referencias2", "h": "<div class=\"eyebrow\" data-e>Referencias</div><h1 data-e>Documentos oficiales, bibliografía y materiales del módulo</h1><div class=\"body top x12\"><div class=\"refs\" data-e><p class=\"rh\">Documentos oficiales</p><p>Instituto Nacional de las Cualificaciones. (2015). <i>Cualificación profesional IMS220_3: Asistencia a la dirección cinematográfica y de obras audiovisuales</i> [documento publicado]. Consultado el 7 de diciembre de 2026 en https://incual.educacion.gob.es</p><p>Instituto Nacional de las Cualificaciones. (2015). <i>Glosario de términos. Cualificación profesional Asistencia a la dirección cinematográfica y de obras audiovisuales (IMS220_3)</i>. Ministerio de Educación, Cultura y Deporte. Consultado el 7 de diciembre de 2026 en https://incual.educacion.gob.es</p><p>Real Academia Española y Asociación de Academias de la Lengua Española. (2005). <i>Diccionario panhispánico de dudas</i>, s. v. <i>orden</i>. https://www.rae.es/dpd/orden</p><p class=\"rh\">Bibliografía</p><p>Benítez, A., Rodríguez Ortega, V. y Utray, F. (2013). <i>Guion técnico y planificación de la realización</i>. Universidad Carlos III de Madrid. Repositorio e-Archivo.</p><p>Cybulski, M. (2014). <i>Beyond continuity: script supervision for the modern filmmaker</i>. Focal Press.</p><p>Martínez Abadía, J. y Fernández Díez, F. (2010). <i>Manual del productor audiovisual</i>. Editorial UOC.</p><p>McKee, R. (2009). <i>El guión. Sustancia, estructura, estilo y principios de la escritura de guiones</i> (J. Lockhart, trad.). Alba. (Obra original publicada en 1997).</p><p class=\"rh\">Materiales del módulo</p><p>Plantillas del guion técnico, del plan de rodaje y orden de trabajo, del parte de script y de la ficha de equipo, y modelo resuelto <i>El disco</i>, con su planta (16 de noviembre de 2026).</p></div></div>"}, {"id": "referencias3", "h": "<div class=\"eyebrow\" data-e>Referencias</div><h1 data-e>Fuentes en línea</h1><div class=\"body top x12\"><div class=\"refs\" data-e><p>Dellario, F. (2024, 10 de diciembre). <i>How to make a lined script and save your shot list</i>. StudioBinder. https://www.studiobinder.com/blog/lined-script-shot-list/</p><p>Kench, S. (2022, 6 de noviembre). <i>How to line a film script. A guide for script supervisors</i>. StudioBinder. https://www.studiobinder.com/blog/how-to-line-a-film-script/</p><p>LinkedIn Learning. (s. f.). <i>What’s a lined script?</i> [Vídeo]. En <i>DIY Filmmaking Tips Weekly</i>. Consultado el 7 de diciembre de 2026.</p><p>ScreenSkills. (s. f.). <i>Script supervisor skills</i>. Consultado el 6 de diciembre de 2026 en https://www.screenskills.com</p><p>Stares, N. (2026, 2 de marzo). <i>How to line a script: a step-by-step guide for script supervisors with free template</i>. Celtx Blog. https://blog.celtx.com/?p=15369</p><p>StudioBinder. (2026, 16 de febrero). <i>What is a shot list? Examples and a brief definition</i>. https://www.studiobinder.com/blog/what-is-a-shot-list/</p><p>Vimeo. (s. f.). <i>Cómo hacer una lista de tomas para simplificar el proceso de producción de video</i>. Blog de Vimeo. https://vimeo.com/es/blog/post/how-to-make-a-shot-list</p><p class=\"nota\">Las citas se reproducen literalmente, con la ortografía de cada fuente. Las traducciones del inglés son propias. Los ejemplos rellenos con la secuencia del modelo resuelto (plan de rodaje, orden de trabajo, parte de script y guion rayado) son ilustrativos.</p></div></div>"}];
+
+</script>
+<script>
+/* ===== EDITOR COMÚN · texto, formato y posición =====
+   Lo usan las diapositivas y el guion. Cada bloque editable lleva data-k,
+   un identificador fijo del tipo "diapositiva|n". Por bloque se guardan tres
+   cosas por separado: el texto (edit), el formato (sty) y la posición (pos).
+   Un valor null significa "vuelve al original", aunque la copia guardada
+   traiga otra cosa. */
+const REAED=(function(){
+  let C=null, SEMP={};
+  let ed={}, sty={}, pos={};
+  let editando=false, moviendo=false, activo=null, copiado=null;
+  const sel=new Set();
+  const PROPS=["fontFamily","fontSize","color","backgroundColor","fontWeight","fontStyle","textDecoration","textAlign","lineHeight"];
+  const $=id=>document.getElementById(id);
+  function ls(n,d){try{const v=localStorage.getItem(C.key+"-"+n);return v===null?d:JSON.parse(v)}catch(e){return d}}
+  function lsw(n,v){try{localStorage.setItem(C.key+"-"+n,JSON.stringify(v))}catch(e){}}
+  function quita(o,n,k){
+    if(SEMP[n]&&SEMP[n][k]!==undefined&&SEMP[n][k]!==null)o[k]=null; else delete o[k];
+  }
+
+  function init(cfg){
+    C=cfg; SEMP=cfg.sem||{};
+    ed=Object.assign({},SEMP.edit||{},ls("edit",{}));
+    sty=Object.assign({},SEMP.sty||{},ls("sty",{}));
+    pos=Object.assign({},SEMP.pos||{},ls("pos",{}));
+    panel(); eventos();
+  }
+
+  /* ---------- aplicar lo guardado a un bloque ---------- */
+  function ratio(el){
+    const a=parseFloat(getComputedStyle(el).fontSize),
+          b=parseFloat(getComputedStyle(el.parentElement||el).fontSize);
+    return (a&&b)?a/b:1;
+  }
+  function aplicaSty(el){
+    const st=sty[el.dataset.k];
+    /* Se recuerda el estilo que el bloque trae de fábrica (por ejemplo, un
+       tamaño puesto a mano en la diapositiva) para volver a él, y no a nada. */
+    if(!el.__orig){el.__orig={};PROPS.forEach(p=>el.__orig[p]=el.style[p]||"")}
+    PROPS.forEach(p=>el.style[p]=el.__orig[p]);
+    el.classList.remove("bloqoc","confondo");
+    if(!st)return;
+    if(st.ff)el.style.fontFamily=st.ff;
+    /* El tamaño se guarda en % sobre el tamaño original del bloque, y se
+       convierte a em para que siga escalando con la pantalla y en el PDF. */
+    if(st.fz&&+st.fz!==100)el.style.fontSize=(ratio(el)*st.fz/100).toFixed(4)+"em";
+    if(st.co)el.style.color=st.co;
+    if(st.bg){el.style.backgroundColor=st.bg;el.classList.add("confondo")}
+    if(st.fw)el.style.fontWeight=st.fw;
+    if(st.fs)el.style.fontStyle=st.fs;
+    if(st.td)el.style.textDecoration=st.td;
+    if(st.ta)el.style.textAlign=st.ta;
+    if(st.lh)el.style.lineHeight=String(st.lh);
+    if(st.hide)el.classList.add("bloqoc");
+  }
+  function aplicaPos(el){const p=pos[el.dataset.k];el.style.transform=p?C.trans(p[0],p[1]):""}
+  function vacio(el){el.classList.toggle("vacio",!el.textContent.trim())}
+  function aplica(el){
+    const k=el.dataset.k;
+    if(ed[k]!=null)el.innerHTML=ed[k];
+    aplicaPos(el); aplicaSty(el); vacio(el);
+    if(editando)el.contentEditable="true"; else el.removeAttribute("contenteditable");
+    el.classList.toggle("selmov",sel.has(k));
+  }
+
+  /* ---------- a qué bloques se aplica el formato ---------- */
+  function objetivos(){
+    if(moviendo&&sel.size)return [...sel].map(k=>C.el(k)).filter(Boolean);
+    if(activo&&activo.isConnected)return [activo];
+    return [];
+  }
+  /* Si hay texto seleccionado dentro de un bloque, el color y B/I/U se
+     aplican solo a ese trozo. Si no, a todo el bloque. */
+  function selDentro(){
+    if(!editando)return null;
+    const s=window.getSelection(); if(!s||!s.rangeCount||s.isCollapsed)return null;
+    let n=s.anchorNode; n=n&&(n.nodeType===1?n:n.parentElement);
+    const el=n&&n.closest?n.closest("[data-k]"):null;
+    return el&&C.root.contains(el)?el:null;
+  }
+  function exec(cmd,val){
+    const el=selDentro(); if(!el)return false;
+    try{document.execCommand("styleWithCSS",false,true)}catch(e){}
+    document.execCommand(cmd,false,val===undefined?null:val);
+    ed[el.dataset.k]=el.innerHTML; lsw("edit",ed); vacio(el);
+    return true;
+  }
+  function setSty(prop,val){
+    const T=objetivos();
+    if(!T.length){C.msg(moviendo?"Pincha primero en un bloque":"Pon primero el cursor en un texto");return}
+    T.forEach(el=>{
+      const k=el.dataset.k, st=Object.assign({},sty[k]||{});
+      if(val===null||val===undefined||val==="")delete st[prop]; else st[prop]=val;
+      if(Object.keys(st).length)sty[k]=st; else quita(sty,"sty",k);
+      aplicaSty(el);
+    });
+    lsw("sty",sty); pinta();
+  }
+  function cur(prop){const T=objetivos();const st=T.length?sty[T[0].dataset.k]:null;return st?st[prop]:undefined}
+  function tam(d){const v=Math.max(30,Math.min(400,(+cur("fz")||100)+d));setSty("fz",v===100?null:v)}
+  function inter(d){
+    const T=objetivos(); if(!T.length){C.msg("Pon primero el cursor en un texto");return}
+    let v=+cur("lh");
+    if(!v){const cs=getComputedStyle(T[0]);v=cs.lineHeight==="normal"?1.3:parseFloat(cs.lineHeight)/parseFloat(cs.fontSize)}
+    v=Math.max(.8,Math.min(3,+(v+d).toFixed(2))); setSty("lh",v);
+  }
+  function alterna(prop,on,off,esta){
+    const T=objetivos(); if(!T.length){C.msg("Pon primero el cursor en un texto");return}
+    setSty(prop,esta(T[0])?off:on);
+  }
+  function hex(c){const m=String(c).match(/\d+(\.\d+)?/g);return m?"#"+m.slice(0,3).map(n=>(+n|0).toString(16).padStart(2,"0")).join(""):"#ffffff"}
+
+  /* ---------- el panel de formato ---------- */
+  function panel(){
+    const f=$("fmt"); if(!f)return;
+    /* mousedown con preventDefault: si no, al pulsar un botón el texto pierde
+       el foco, la selección se deshace y el formato no se aplica a nada. */
+    f.querySelectorAll("button,.fsw,.fbg").forEach(b=>b.addEventListener("mousedown",e=>e.preventDefault()));
+    $("fmtFam").onchange=e=>setSty("ff",e.target.value);
+    $("fmtMenos").onclick=()=>tam(-5);
+    $("fmtMas").onclick=()=>tam(5);
+    $("fmtTam").onclick=()=>setSty("fz",null);
+    f.querySelectorAll(".fsw").forEach(s=>{s.style.background=s.dataset.c;
+      s.onclick=()=>{if(!exec("foreColor",s.dataset.c))setSty("co",s.dataset.c)}});
+    $("fmtCol").oninput=e=>setSty("co",e.target.value);
+    $("fmtSinCol").onclick=()=>{if(!exec("removeFormat"))setSty("co",null)};
+    f.querySelectorAll(".fbg").forEach(s=>{s.style.background=s.dataset.c;s.onclick=()=>setSty("bg",s.dataset.c)});
+    $("fmtBg").oninput=e=>setSty("bg",e.target.value);
+    $("fmtSinBg").onclick=()=>setSty("bg",null);
+    $("fmtB").onclick=()=>{if(!exec("bold"))alterna("fw","700","400",el=>parseInt(getComputedStyle(el).fontWeight)>=600)};
+    $("fmtI").onclick=()=>{if(!exec("italic"))alterna("fs","italic","normal",el=>getComputedStyle(el).fontStyle==="italic")};
+    $("fmtU").onclick=()=>{if(!exec("underline"))alterna("td","underline","none",el=>getComputedStyle(el).textDecorationLine.includes("underline"))};
+    f.querySelectorAll(".fal").forEach(b=>b.onclick=()=>setSty("ta",cur("ta")===b.dataset.a?null:b.dataset.a));
+    $("fmtLhMenos").onclick=()=>inter(-.05);
+    $("fmtLhMas").onclick=()=>inter(.05);
+    $("fmtLh").onclick=()=>setSty("lh",null);
+    $("fmtCopiar").onclick=()=>{
+      const T=objetivos(); if(!T.length){C.msg("Elige primero el bloque que quieres copiar");return}
+      const st=Object.assign({},sty[T[0].dataset.k]||{}); delete st.hide; copiado=st; C.msg("Formato copiado");
+    };
+    $("fmtPegar").onclick=()=>{
+      if(!copiado){C.msg("Primero copia un formato");return}
+      const T=objetivos(); if(!T.length){C.msg("Elige el bloque donde pegarlo");return}
+      T.forEach(el=>{const k=el.dataset.k,h=sty[k]&&sty[k].hide,st=Object.assign({},copiado);
+        if(h)st.hide=true; if(Object.keys(st).length)sty[k]=st; else quita(sty,"sty",k); aplicaSty(el)});
+      lsw("sty",sty); pinta(); C.msg("Formato aplicado");
+    };
+    $("fmtRest").onclick=()=>{
+      const T=objetivos(); if(!T.length)return;
+      T.forEach(el=>{quita(sty,"sty",el.dataset.k);aplicaSty(el)}); lsw("sty",sty); pinta(); C.msg("Formato original");
+    };
+    $("fmtOcultar").onclick=()=>{
+      const T=objetivos(); if(!T.length){C.msg("Elige primero un bloque");return}
+      const v=!(sty[T[0].dataset.k]&&sty[T[0].dataset.k].hide);
+      setSty("hide",v?true:null);
+      C.msg(v?"Bloque oculto: solo se ve mientras editas o mueves":"Bloque visible otra vez");
+    };
+    $("fmtMin").onclick=()=>f.classList.toggle("plegado");
+    /* el panel se arrastra por su cabecera */
+    const cab=$("fmtCab");
+    cab.addEventListener("pointerdown",e=>{
+      if(e.target.closest("button"))return;
+      e.preventDefault();
+      const r=f.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+      const mv=ev=>{f.style.left=Math.max(0,Math.min(innerWidth-80,ev.clientX-dx))+"px";
+        f.style.top=Math.max(0,Math.min(innerHeight-40,ev.clientY-dy))+"px";f.style.right="auto"};
+      const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};
+      addEventListener("pointermove",mv); addEventListener("pointerup",up);
+    });
+  }
+  function pinta(){
+    const f=$("fmt"); if(!f)return;
+    const T=objetivos();
+    $("fmtObj").textContent=T.length>1?T.length+" bloques":(T.length?T[0].dataset.k:(moviendo?"pincha en un bloque":"pon el cursor en un texto"));
+    const st=T.length?(sty[T[0].dataset.k]||{}):{};
+    const fam=$("fmtFam"); fam.value=[...fam.options].some(o=>o.value===(st.ff||""))?(st.ff||""):"";
+    $("fmtTam").textContent=(st.fz||100)+" %";
+    $("fmtLh").textContent=st.lh?String(st.lh):"auto";
+    f.querySelectorAll(".fal").forEach(b=>b.classList.toggle("on",st.ta===b.dataset.a));
+    if(T.length){
+      const cs=getComputedStyle(T[0]);
+      $("fmtB").classList.toggle("on",parseInt(cs.fontWeight)>=600);
+      $("fmtI").classList.toggle("on",cs.fontStyle==="italic");
+      $("fmtU").classList.toggle("on",cs.textDecorationLine.includes("underline"));
+      try{$("fmtCol").value=hex(cs.color)}catch(e){}
+    }
+    $("fmtOcultar").textContent=st.hide?"Mostrar bloque":"Ocultar bloque";
+    if(C.pinta)C.pinta(T);
+  }
+
+  /* ---------- modos ---------- */
+  function fijaActivo(el){
+    C.root.querySelectorAll(".activo").forEach(x=>x.classList.remove("activo"));
+    activo=el||null; if(activo)activo.classList.add("activo");
+    pinta();
+  }
+  function pintaSel(){C.root.querySelectorAll("[data-k]").forEach(el=>el.classList.toggle("selmov",sel.has(el.dataset.k)))}
+  function modoEdit(on){
+    editando=!!on; if(editando&&moviendo)modoMover(false);
+    document.body.classList.toggle("edit-on",editando);
+    C.root.querySelectorAll("[data-k]").forEach(el=>{if(editando)el.contentEditable="true";else el.removeAttribute("contenteditable")});
+    if(C.bedit)C.bedit.classList.toggle("on",editando);
+    if(!editando){
+      const a=document.activeElement; if(a&&a.blur&&C.root.contains(a))a.blur();
+      fijaActivo(null);
+    }else pinta();
+    if(C.cambio)C.cambio();
+  }
+  function modoMover(on){
+    moviendo=!!on; if(moviendo&&editando)modoEdit(false);
+    document.body.classList.toggle("mover",moviendo);
+    if(C.bmover)C.bmover.classList.toggle("on",moviendo);
+    if(!moviendo){sel.clear();pintaSel();fijaActivo(null)}else pinta();
+    C.msg(moviendo?"Arrastra un bloque · Ctrl o Mayús + clic elige varios · flechas para afinar":"Modo mover desactivado");
+    if(C.cambio)C.cambio();
+  }
+
+  function eventos(){
+    C.root.addEventListener("focusin",e=>{if(!editando)return;const el=e.target.closest("[data-k]");if(el)fijaActivo(el)});
+    C.root.addEventListener("mousedown",e=>{if(!editando)return;const el=e.target.closest("[data-k]");if(el&&el!==activo)fijaActivo(el)});
+    C.root.addEventListener("input",e=>{const el=e.target.closest("[data-k]");if(!el)return;ed[el.dataset.k]=el.innerHTML;lsw("edit",ed);vacio(el)});
+    /* Arrastrar. Con Ctrl o Mayús se eligen varios y se mueven juntos. */
+    C.root.addEventListener("pointerdown",e=>{
+      if(!moviendo||e.button>0)return;
+      if(e.target.closest("#fmt,nav,#barra,input,select,button"))return;
+      const el=e.target.closest("[data-k]");
+      if(!el){if(!(e.ctrlKey||e.metaKey||e.shiftKey)){sel.clear();pintaSel();fijaActivo(null)}return}
+      e.preventDefault();
+      const k=el.dataset.k;
+      if(e.ctrlKey||e.metaKey||e.shiftKey){
+        if(sel.has(k))sel.delete(k); else sel.add(k);
+        pintaSel(); fijaActivo(el); return;
+      }
+      if(!sel.has(k)){sel.clear();sel.add(k);pintaSel()}
+      fijaActivo(el);
+      const u=C.unidad(el)||1,x0=e.clientX,y0=e.clientY,base={};
+      sel.forEach(kk=>base[kk]=(pos[kk]||[0,0]).slice());
+      try{el.setPointerCapture(e.pointerId)}catch(err){}
+      const mv=ev=>{const dx=(ev.clientX-x0)/u,dy=(ev.clientY-y0)/u;
+        sel.forEach(kk=>{const b=base[kk];pos[kk]=[+(b[0]+dx).toFixed(3),+(b[1]+dy).toFixed(3)];const t=C.el(kk);if(t)aplicaPos(t)})};
+      const up=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);
+        sel.forEach(kk=>{const p=pos[kk];if(p&&!p[0]&&!p[1])quita(pos,"pos",kk)});lsw("pos",pos)};
+      el.addEventListener("pointermove",mv); el.addEventListener("pointerup",up); el.addEventListener("pointercancel",up);
+    });
+  }
+
+  /* Teclas propias del editor. Devuelve true si la tecla ya está atendida. */
+  function tecla(e){
+    if(e.key==="Escape"&&(editando||moviendo)){if(editando)modoEdit(false);if(moviendo)modoMover(false);return true}
+    if(moviendo&&sel.size&&/^Arrow/.test(e.key)){
+      e.preventDefault();
+      const u=C.unidad(C.el([...sel][0]))||1, p=(e.shiftKey?10:1)/u;
+      const dx=e.key==="ArrowLeft"?-p:e.key==="ArrowRight"?p:0, dy=e.key==="ArrowUp"?-p:e.key==="ArrowDown"?p:0;
+      sel.forEach(k=>{const b=pos[k]||[0,0];pos[k]=[+(b[0]+dx).toFixed(3),+(b[1]+dy).toFixed(3)];const t=C.el(k);if(t)aplicaPos(t)});
+      lsw("pos",pos); return true;
+    }
+    return false;
+  }
+  /* Deshace texto, formato y posición de los bloques cuya clave cumpla pred. */
+  function restablece(pred){
+    [["edit",ed],["sty",sty],["pos",pos]].forEach(([n,o])=>{
+      new Set(Object.keys(o).concat(Object.keys(SEMP[n]||{}))).forEach(k=>{if(pred(k))quita(o,n,k)});
+      lsw(n,o);
+    });
+  }
+  /* Lo que va dentro de la copia descargada: sin las marcas null. */
+  function estado(){
+    const L=o=>{const r={};Object.keys(o).forEach(k=>{if(o[k]!==null&&o[k]!==undefined)r[k]=o[k]});return r};
+    return {edit:L(ed),sty:L(sty),pos:L(pos)};
+  }
+  return {init,aplica,modoEdit,modoMover,tecla,restablece,estado,pinta,fijaActivo,
+    editando:()=>editando, moviendo:()=>moviendo, activo:()=>activo,
+    limpiaSel:()=>{sel.clear();pintaSel()},
+    ponTexto:(k,h)=>{ed[k]=h;lsw("edit",ed)},
+    borraClave:k=>{quita(ed,"edit",k);quita(sty,"sty",k);quita(pos,"pos",k);lsw("edit",ed);lsw("sty",sty);lsw("pos",pos)}};
+})();
+
+</script>
+<script>
+/* ===== MOTOR DE LAS DIAPOSITIVAS ===== */
+(function(){
+const $=id=>document.getElementById(id);
+window.addEventListener("error",ev=>{
+  const e=$("err"); if(!e)return;
+  e.classList.add("on");
+  e.textContent="Error en la línea "+ev.lineno+": "+ev.message+"  ·  pulsa aquí para cerrar";
+  e.onclick=()=>e.classList.remove("on");
+});
+const K=CFG.key;
+/* SEMILLA: los cambios que viajan dentro del archivo descargado con «Guardar
+   copia». Sirven de base; lo guardado en este navegador manda por encima. */
+const SEM=(typeof window.__REA_SEM__==="object"&&window.__REA_SEM__)||{};
+function ls(n,d){try{const v=localStorage.getItem(K+"-"+n);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function lsw(n,v){try{localStorage.setItem(K+"-"+n,JSON.stringify(v))}catch(e){}}
+
+const deck=$("deck");
+let slides=[], EL={}, idx=0;
+let ocultas=new Set(ls("off",null)||SEM.off||CFG.ocultas||[]);
+let nopdf=new Set(ls("nopdf",null)||SEM.nopdf||CFG.nopdf||[]);
+let add=Object.assign({},SEM.add||{},ls("add",{}));
+let esc=+(ls("esc",null)||SEM.esc||1)||1;
+let LOGOURL=LOGOFALLBACK;
+
+let tm=null;
+function msg(t){if(!t)return;const m=$("msg");m.textContent=t;m.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>m.classList.remove("on"),2400)}
+
+REAED.init({root:deck,key:K,sem:SEM,
+  el:k=>EL[k],
+  unidad:el=>{const s=el&&el.closest(".slide");return s?parseFloat(getComputedStyle(s).fontSize):16},
+  trans:(x,y)=>"translate(calc(var(--u) * "+x+"),calc(var(--u) * "+y+"))",
+  msg:msg, bedit:$("bedit"), bmover:$("bmover"),
+  pinta:T=>{const b=$("fmtQuitar");if(b)b.style.display=(T.length===1&&T[0].classList.contains("libre"))?"":"none"}
+});
+
+/* ===== pintar ===== */
+function render(){
+  deck.innerHTML=SL.map(s=>'<section class="slide'+(s.negra?' negra':'')+(ocultas.has(s.id)?' oculta':'')+
+    (nopdf.has(s.id)?' nopdf':'')+'" data-id="'+s.id+'"><img class="logo" alt=""'+
+    (LOGOURL?' src="'+LOGOURL+'"':' style="display:none"')+'>'+s.h+'<div class="reloj">'+s.id+'</div></section>').join("");
+  slides=[...deck.querySelectorAll(".slide")]; EL={};
+  slides.forEach(sl=>{
+    const id=sl.dataset.id;
+    (add[id]||[]).forEach(n=>{const d=document.createElement("div");d.className="libre";d.setAttribute("data-e","");
+      d.dataset.x=n;d.textContent="Texto";sl.appendChild(d)});
+    let i=0;
+    sl.querySelectorAll("[data-e]").forEach(el=>{
+      const k=el.dataset.x?id+"|"+el.dataset.x:id+"|"+(i++);
+      el.dataset.k=k; EL[k]=el;
+    });
+  });
+  Object.keys(EL).forEach(k=>REAED.aplica(EL[k]));
+}
+function repinta(){const i=idx;render();ir(i,false)}
+
+/* ===== logo: se prueban varias rutas y se usa la primera que exista ===== */
+const LOGOS=[];
+function buscaLogo(i){
+  i=i||0; if(i>=LOGOS.length)return;
+  const im=new Image();
+  im.onload=()=>{LOGOURL=LOGOS[i];deck.querySelectorAll("img.logo").forEach(l=>{l.src=LOGOURL;l.style.display="block"})};
+  im.onerror=()=>buscaLogo(i+1);
+  im.src=LOGOS[i];
+}
+
+/* ===== navegación ===== */
+const VIS=()=>SL.map((s,i)=>i).filter(i=>!ocultas.has(SL[i].id));
+function ir(i,emitir){
+  const v=VIS(); if(!v.length)return;
+  if(!v.includes(i)){const n=v.find(j=>j>=i);i=(n===undefined?v[v.length-1]:n)}
+  if(slides[idx]&&idx!==i)slides[idx].querySelectorAll(".oc.rev").forEach(o=>o.classList.remove("rev"));
+  if(idx!==i){REAED.limpiaSel();REAED.fijaActivo(null)}
+  idx=i;
+  slides.forEach((s,j)=>s.classList.toggle("on",j===i));
+  document.querySelectorAll("#deck video").forEach(v=>{if(!slides[i].contains(v)&&!v.paused)v.pause()});
+  $("cont").textContent=(v.indexOf(i)+1)+" / "+v.length;
+  $("idn").textContent=SL[i].id;
+  document.body.classList.toggle("tienerev",slides[i].querySelectorAll(".oc").length>0);
+  const np=nopdf.has(SL[i].id);
+  $("bnopdf").classList.toggle("on",np);
+  $("bnopdf").textContent=np?"Fuera del PDF ✓":"Fuera del PDF";
+  pintaChip();
+  if(emitir!==false)emite(i);
+}
+const sig=()=>{const v=VIS(),p=v.indexOf(idx);if(p<v.length-1)ir(v[p+1])};
+const ant=()=>{const v=VIS(),p=v.indexOf(idx);if(p>0)ir(v[p-1])};
+$("bsig").onclick=sig; $("bant").onclick=ant;
+
+/* ===== respuestas difuminadas ===== */
+deck.addEventListener("click",e=>{
+  if(REAED.editando()||REAED.moviendo())return;
+  const o=e.target.closest(".oc"); if(o){o.classList.toggle("rev");e.preventDefault()}
+});
+function revelaSig(){const o=slides[idx].querySelector(".oc:not(.rev)");if(o){o.classList.add("rev");return}msg("Ya están todas a la vista")}
+function revelaTodas(){const s=slides[idx],p=s.querySelectorAll(".oc:not(.rev)").length;s.querySelectorAll(".oc").forEach(o=>o.classList.toggle("rev",p>0))}
+$("brev").onclick=revelaTodas;
+
+/* ===== edición ===== */
+$("bedit").onclick=()=>REAED.modoEdit(!REAED.editando());
+$("bmover").onclick=()=>REAED.modoMover(!REAED.moviendo());
+$("fmtNuevo").onclick=()=>{
+  const id=SL[idx].id, arr=(add[id]||[]).slice(); let n=1; while(arr.includes("n"+n))n++;
+  arr.push("n"+n); add[id]=arr; lsw("add",add);
+  const k=id+"|n"+n; REAED.ponTexto(k,"Escribe aquí");
+  repinta(); if(!REAED.editando())REAED.modoEdit(true);
+  const el=EL[k];
+  if(el){REAED.fijaActivo(el);el.focus();const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  msg("Cuadro nuevo · escribe y, con «Mover», colócalo donde quieras");
+};
+$("fmtQuitar").onclick=()=>{
+  const el=REAED.activo(); if(!el||!el.classList.contains("libre"))return;
+  const p=el.dataset.k.split("|"); add[p[0]]=(add[p[0]]||[]).filter(x=>x!==p[1]); lsw("add",add);
+  REAED.borraClave(el.dataset.k); repinta(); msg("Cuadro borrado");
+};
+$("breset").onclick=e=>{
+  if(e.shiftKey){
+    if(!confirm("¿Deshacer TODOS los cambios de esta presentación (textos, formato, posiciones, cuadros añadidos y diapositivas ocultas)?"))return;
+    REAED.restablece(()=>true); add={}; Object.keys(SEM.add||{}).forEach(id=>add[id]=[]); lsw("add",add);
+    ocultas=new Set(CFG.ocultas||[]); lsw("off",[...ocultas]); nopdf=new Set(CFG.nopdf||[]); lsw("nopdf",[...nopdf]);
+    repinta(); emite(idx); msg("Presentación restablecida"); return;
+  }
+  const id=SL[idx].id;
+  if(!confirm("¿Deshacer los cambios de texto, formato y posición de esta diapositiva?"))return;
+  REAED.restablece(k=>k.split("|")[0]===id);
+  if((add[id]||[]).length||(SEM.add&&SEM.add[id])){add[id]=[];lsw("add",add)}
+  repinta(); msg("Diapositiva restablecida");
+};
+
+/* ===== ocultar y fuera del PDF ===== */
+function pintaChip(){const c=$("chip");c.style.display=ocultas.size?"inline-block":"none";
+  c.textContent=ocultas.size+(ocultas.size===1?" oculta":" ocultas")+" · recuperar"}
+$("chip").onclick=()=>{ocultas=new Set();lsw("off",[]);repinta();emite(idx);msg("Todas las diapositivas a la vista")};
+$("bocul").onclick=()=>{
+  if(VIS().length<=1){msg("No se puede ocultar la única que queda");return}
+  const id=SL[idx].id; ocultas.add(id); lsw("off",[...ocultas]);
+  slides[idx].classList.add("oculta");
+  const v=VIS(); let n=v.find(j=>j>idx); if(n===undefined)n=v[v.length-1];
+  ir(n); msg("Diapositiva oculta: no se proyecta ni sale en el PDF");
+};
+$("bnopdf").onclick=()=>{
+  const id=SL[idx].id;
+  if(nopdf.has(id))nopdf.delete(id); else nopdf.add(id);
+  lsw("nopdf",[...nopdf]); slides[idx].classList.toggle("nopdf",nopdf.has(id)); ir(idx,false);
+  msg(nopdf.has(id)?"Se proyecta, pero no saldrá en el PDF":"Saldrá en el PDF");
+};
+
+/* ===== PDF: una diapositiva por página, con las respuestas a la vista ===== */
+function pdf(claro){
+  const w=window.open("","reaPdf"+K);
+  if(!w){alert("El navegador ha bloqueado la ventana. Permite las ventanas emergentes y vuelve a pulsar.");return}
+  const css=[...document.querySelectorAll("style")].map(s=>s.textContent).join("\n");
+  const lista=SL.map((s,i)=>i).filter(i=>!ocultas.has(SL[i].id)&&!nopdf.has(SL[i].id));
+  const logoAbs=LOGOURL?new URL(LOGOURL,location.href).href:"";
+  const html=lista.map(i=>{
+    const c=slides[i].cloneNode(true);
+    c.classList.add("on"); c.classList.remove("oculta","nopdf");
+    c.querySelectorAll(".oc").forEach(o=>o.classList.add("rev"));
+    c.querySelectorAll("[contenteditable]").forEach(o=>o.removeAttribute("contenteditable"));
+    c.querySelectorAll(".selmov,.activo").forEach(o=>o.classList.remove("selmov","activo"));
+    c.querySelectorAll(".bloqoc,.vacio,.reloj").forEach(o=>o.remove());
+    const lg=c.querySelector("img.logo"); if(lg){if(logoAbs)lg.src=logoAbs; else lg.remove()}
+    return '<div class="pag">'+c.outerHTML+'</div>';
+  }).join("\n");
+  w.document.open();
+  w.document.write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>'+CFG.pdfTitulo+(claro?" (claro)":"")+'</title><style>'+css+
+    '\n@page{size:16in 9in;margin:0}html,body{height:auto!important;overflow:visible!important;background:#fff!important}'+
+    'body{margin:0!important}.pag{width:16in;height:9in;container-type:size;position:relative;overflow:hidden;break-after:page;page-break-after:always}'+
+    '.pag:last-child{break-after:auto;page-break-after:auto}.slide{position:absolute!important;inset:0!important;display:flex!important;border-radius:0!important}'+
+    '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body class="'+(claro?"claro":"")+'">'+html+
+    '<script>window.onload=function(){var im=[].slice.call(document.images),p=im.map(function(x){return x.complete?Promise.resolve():new Promise(function(r){x.onload=x.onerror=r})});Promise.race([Promise.all(p),new Promise(function(r){setTimeout(r,2400)})]).then(function(){setTimeout(function(){window.print()},250)})}<\/script></body></html>');
+  w.document.close();
+  msg("En la ventana de impresión: Destino «Guardar como PDF» · Márgenes «Ninguno»");
+}
+$("bpdf").onclick=()=>pdf(false);
+$("bpdfc").onclick=()=>pdf(true);
+
+/* ===== GUARDAR COPIA con los cambios dentro del archivo ===== */
+function guardaCopia(){
+  const c=document.documentElement.cloneNode(true);
+  const d=c.querySelector("#deck"); if(d)d.innerHTML="";
+  const b=c.querySelector("body"); if(b)b.className="";
+  c.querySelectorAll("#msg,#err").forEach(x=>{x.className="";x.textContent=""});
+  const f=c.querySelector("#fmt"); if(f){f.removeAttribute("style");f.classList.remove("plegado")}
+  c.querySelectorAll("#bedit,#bmover,#bnopdf").forEach(x=>x.classList.remove("on"));
+  const vieja=c.querySelector("#semilla"); if(vieja)vieja.remove();
+  const s=document.createElement("script"); s.id="semilla";
+  const est=REAED.estado();
+  s.textContent="window.__REA_SEM__="+JSON.stringify({edit:est.edit,sty:est.sty,pos:est.pos,add:add,
+    off:[...ocultas],nopdf:[...nopdf],esc:esc}).replace(/<\//g,"<\\/")+";";
+  c.querySelector("head").appendChild(s);
+  const url=URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+c.outerHTML],{type:"text/html;charset=utf-8"}));
+  const a=document.createElement("a"); a.href=url; a.download=CFG.archivo;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  msg("Copia descargada con tus cambios dentro del archivo");
+}
+$("bguardar").onclick=guardaCopia;
+
+/* ===== tamaño general, ojo, pantalla completa ===== */
+function aplicaEsc(){document.documentElement.style.setProperty("--esc",String(esc));
+  $("tamd").textContent=Math.round(esc*100)+" %"; lsw("esc",esc)}
+function zoom(d){esc=Math.max(.6,Math.min(1.6,+(esc+d).toFixed(2)));aplicaEsc()}
+$("bmas").onclick=()=>zoom(.06); $("bmenos").onclick=()=>zoom(-.06);
+$("tamd").onclick=()=>{esc=1;aplicaEsc();msg("Tamaño al 100 %")};
+function barra(){document.body.classList.toggle("simple")}
+$("bojo").onclick=barra;
+function full(){
+  if(!document.fullscreenElement){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement);document.body.classList.add("pres")}
+  else{document.exitFullscreen();document.body.classList.remove("pres")}
+}
+$("bpres").onclick=full;
+document.addEventListener("fullscreenchange",()=>{
+  const p=!!document.fullscreenElement; document.body.classList.toggle("pres",p);
+  if(p)msg("← → pasan · Enter revela · R todas · Esc sale");
+});
+
+/* ===== sincronía con el guion: viaja el identificador, no el número ===== */
+function urlSync(){return "";}
+function urlSyncOrig(){const k=ls("url",null);if(k)return k;
+  try{const g=localStorage.getItem("rea-sync-url");if(g){const v=JSON.parse(g);if(v)return v}}catch(e){}
+  return String(CFG.url||"").trim()}
+let gw=null,gwListo=false;
+function emite(i){
+  const id=SL[i].id, off=[...ocultas];
+  try{if(gwListo&&gw&&!gw.closed)gw.location.href=encodeURI(CFG.guion)+"#p-"+id}catch(e){}
+  try{if(gw&&!gw.closed)gw.postMessage({reaK:K,reaId:id,reaOff:off},"*")}catch(e){}
+  lsw("sync",{id:id,t:Date.now(),off:off});
+  try{new BroadcastChannel(K+"-sync").postMessage({id:id,off:off})}catch(e){}
+  /* Apps Script con una etiqueta <script>: desde file:// el navegador bloquea
+     la respuesta de un fetch por CORS, pero no la carga de un script. */
+  const u=urlSync();
+  if(u){try{const s=document.createElement("script");
+    s.src=u+(u.includes("?")?"&":"?")+"set="+encodeURIComponent(id+"~"+off.join(","))+"&_="+Date.now();
+    s.onload=s.onerror=()=>s.remove(); document.head.appendChild(s)}catch(e){}}
+}
+window.addEventListener("message",e=>{if(e.data&&e.data.reaListo&&(!e.data.reaK||e.data.reaK===K)){gwListo=true;if(!gw&&e.source)gw=e.source;emite(idx)}});
+$("bguion").onclick=()=>{
+  gwListo=false; gw=window.open(encodeURI(CFG.guion)+"#p-"+SL[idx].id,"reaGuion"+K);
+  if(!gw){alert("El navegador ha bloqueado la ventana emergente. Permítela y vuelve a pulsar.");return}
+  msg("Guion abierto · llévalo a la otra pantalla");
+  setTimeout(()=>{gwListo=true;emite(idx)},1400);
+};
+const inpU=$("url"); inpU.value=urlSync();
+inpU.addEventListener("change",()=>{const v=inpU.value.trim();
+  if(v){lsw("url",v);try{localStorage.setItem("rea-sync-url",JSON.stringify(v))}catch(e){}} else {try{localStorage.removeItem(K+"-url");localStorage.removeItem("rea-sync-url")}catch(e){}}
+  msg(v?"URL guardada · pégala también en el guion":"URL borrada")});
+
+$("bayuda").onclick=()=>alert(
+"CÓMO FUNCIONA ESTA PRESENTACIÓN\n\n"+
+"PASAR · flechas, espacio o los botones ◀ ▶.  Enter revela la siguiente respuesta difuminada; R las revela u oculta todas.\n\n"+
+"EDITAR TEXTO (tecla E) · se escribe encima de cualquier texto. Aparece el panel FORMATO:\n"+
+"  – Tipografía, tamaño, color, fondo, negrita, cursiva, subrayado, alineación e interlineado.\n"+
+"  – Con un trozo de texto seleccionado, el color y B/I/U se aplican solo a ese trozo; sin selección, a todo el bloque.\n"+
+"  – «+ Cuadro de texto» añade un texto nuevo en esta diapositiva.\n\n"+
+"MOVER (tecla M) · arrastra cualquier bloque. Ctrl o Mayús + clic para elegir varios y moverlos juntos; las flechas afinan (Mayús, más rápido). El panel de formato se aplica a todos los elegidos.\n\n"+
+"RESTABLECER · deshace los cambios de la diapositiva actual. Con Mayús pulsada, los de toda la presentación.\n\n"+
+"OCULTAR DIAPOSITIVA · no se proyecta, no sale en el PDF y desaparece también del guion de seguimiento, que recalcula los horarios. FUERA DEL PDF · se proyecta, pero no sale en el PDF del alumnado.\n\n"+
+"PDF · abre la ventana de impresión con las respuestas a la vista: elige «Guardar como PDF» y márgenes «Ninguno». PDF CLARO · lo mismo con fondo blanco, para imprimir en papel.\n\n"+
+"GUARDAR COPIA (Ctrl+S) · descarga el archivo con todos tus cambios dentro. Esa copia se abre en cualquier ordenador con los cambios.\n\n"+
+"GUION · «Abrir guion» abre el guion de seguimiento, que sigue a las diapositivas. Entre dos ordenadores, la URL de Apps Script ya viene escrita en los dos archivos; si algún día cambias de URL, pégala en la casilla y se recordará también para las clases siguientes.\n\n"+
+"Los cambios se guardan solos en este navegador.");
+
+/* ===== teclado ===== */
+document.addEventListener("keydown",e=>{
+  const t=e.target;
+  
+  if(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)){
+    if(e.key==="Escape"){t.blur();REAED.modoEdit(false)} return;
+  }
+  if(REAED.tecla(e))return;
+  if(t.tagName==="VIDEO"&&e.key===" "){e.preventDefault();if(t.paused)t.play();else t.pause();return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  switch(e.key){
+    case "ArrowRight":case " ":case "PageDown":e.preventDefault();sig();break;
+    case "ArrowLeft":case "PageUp":e.preventDefault();ant();break;
+    case "Home":{const v=VIS();if(v.length)ir(v[0])}break;
+    case "End":{const v=VIS();if(v.length)ir(v[v.length-1])}break;
+    case "Enter":e.preventDefault();revelaSig();break;
+    case "r":case "R":revelaTodas();break;
+    
+    
+    case "f":case "F":full();break;
+    case "h":case "H":barra();break;
+    case "+":case "=":zoom(.06);break;
+    case "-":case "_":zoom(-.06);break;
+    case "0":esc=1;aplicaEsc();break;
+  }
+});
+
+/* ===== arranque ===== */
+aplicaEsc();
+render();
+buscaLogo();
+ir(VIS()[0]||0,false);
+setTimeout(()=>emite(idx),300);
+try{if(window.opener&&!window.opener.closed)window.opener.postMessage({reaListo:1,reaK:K},"*")}catch(e){}
+})();
+
+</script>
+<script>
+window.rePl=function(b,p,ev){
+  if(ev){ev.stopPropagation();}
+  var s=b.closest('section.slide')||document;
+  var EMP={"1.1": "A", "1.2": "B", "1.3": "C", "1.4": "A", "1.5": "D", "1.6": "C", "1.7": "B", "1.8": "C", "1.9": "B", "1.10": "D", "1.11": "A"};
+  var e=EMP[p];
+  s.querySelectorAll('.hsel button').forEach(function(x){x.classList.toggle('hon',x.getAttribute('data-b')===p);});
+  s.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('hil',x.getAttribute('data-p')===p);});
+  s.querySelectorAll('[data-emp]').forEach(function(x){x.classList.toggle('hil',x.getAttribute('data-emp')===e);});
+  b.blur();
+};
+</script>
+<script>
+(function(){
+  REAED.modoEdit=function(){}; REAED.modoMover=function(){};
+  ["bedit","bmover","breset","bocul","bnopdf","chip","bguardar","bguion","fmtNuevo"].forEach(function(id){var b=document.getElementById(id);if(b)b.onclick=null;});
+  var p=document.getElementById("bpdf"); if(p)p.title="Abre la ventana de impresión para guardar la presentación en PDF";
+  var pc=document.getElementById("bpdfc"); if(pc)pc.title="El mismo PDF con fondo blanco, para imprimir en papel";
+  var a=document.getElementById("bayuda"); if(a)a.onclick=function(){alert(
+"CÓMO SE USA ESTA PRESENTACIÓN\n\n"+
+"PASAR · flechas del teclado, espacio o los botones ◀ ▶.\n\n"+
+"SEGUIR UN PLANO · en las dos diapositivas «Seguir un plano», al pulsar un número de plano se iluminan su fila en el guion técnico o en la shot list, su número y su cámara en la planta y su emplazamiento en el orden o el plan de rodaje.\n\n"+
+"TAMAÑO · A− y A+ (o las teclas − y +) cambian el tamaño del texto; al pulsar el porcentaje vuelve al 100 %.\n\n"+
+"PANTALLA COMPLETA · botón o tecla F. Esc para salir.\n\n"+
+"PDF · abre la ventana de impresión: elegir «Guardar como PDF» y márgenes «Ninguno». PDF CLARO · lo mismo con fondo blanco, para imprimir en papel.");};
+})();
+</script>
+</body></html>
